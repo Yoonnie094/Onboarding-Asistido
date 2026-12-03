@@ -1,0 +1,9 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {"type":"Feature","properties":{"codigo":"C-01","nombre":"El Bajo"},"geometry":{"type":"Polygon","coordinates":[[[-70.851,-34.405],[-70.850,-34.405],[-70.850,-34.4042],[-70.851,-34.4042],[-70.851,-34.405]]]}},
+    {"type":"Feature","properties":{"codigo":"C-02","nombre":"La Loma"},"geometry":{"type":"Polygon","coordinates":[[[-70.8498,-34.405],[-70.8485,-34.405],[-70.8485,-34.4042],[-70.8498,-34.4042],[-70.8498,-34.405]]]}},
+    {"type":"Feature","properties":{"codigo":"C-03","nombre":"El Canal"},"geometry":{"type":"Polygon","coordinates":[[[-70.851,-34.404],[-70.850,-34.404],[-70.850,-34.4032],[-70.851,-34.4032],[-70.851,-34.404]]]}},
+    {"type":"Feature","properties":{"codigo":"C-04","nombre":"La Entrada"},"geometry":{"type":"Polygon","coordinates":[[[-70.8498,-34.404],[-70.8485,-34.404],[-70.8485,-34.4032],[-70.8498,-34.4032],[-70.8498,-34.404]]]}}
+  ]
+}

@@ -1,0 +1,5 @@
+codigo,nombre,especie,variedad,portainjerto,anio_plantacion,densidad,superficie_ha,sistema_riego
+C-01,El Bajo,Cerezo,Santina,Gisela 6,2018,1250,0.82,Goteo
+C-02,La Loma,Cerezo,Lapins,Colt,2016,800,1.04,Goteo
+C-03,El Canal,Cerezo,Regina,Gisela 6,2021,1100,0.76,Microaspersión
+C-04,La Entrada,Cerezo,Bing,Colt,2014,720,0.95,Goteo

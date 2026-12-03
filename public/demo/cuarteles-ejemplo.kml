@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2"><Document>
+<Placemark><name>C-01</name><ExtendedData><Data name="nombre"><value>El Bajo</value></Data></ExtendedData><Polygon><outerBoundaryIs><LinearRing><coordinates>-70.851,-34.405 -70.850,-34.405 -70.850,-34.4042 -70.851,-34.4042 -70.851,-34.405</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark><name>C-02</name><ExtendedData><Data name="nombre"><value>La Loma</value></Data></ExtendedData><Polygon><outerBoundaryIs><LinearRing><coordinates>-70.8498,-34.405 -70.8485,-34.405 -70.8485,-34.4042 -70.8498,-34.4042 -70.8498,-34.405</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark><name>C-03</name><ExtendedData><Data name="nombre"><value>El Canal</value></Data></ExtendedData><Polygon><outerBoundaryIs><LinearRing><coordinates>-70.851,-34.404 -70.850,-34.404 -70.850,-34.4032 -70.851,-34.4032 -70.851,-34.404</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark><name>C-04</name><ExtendedData><Data name="nombre"><value>La Entrada</value></Data></ExtendedData><Polygon><outerBoundaryIs><LinearRing><coordinates>-70.8498,-34.404 -70.8485,-34.404 -70.8485,-34.4032 -70.8498,-34.4032 -70.8498,-34.404</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+</Document></kml>

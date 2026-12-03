@@ -1,12 +1,13 @@
 import Link from "next/link";
-import { BookOpen, ChartNoAxesCombined } from "lucide-react";
+import { BookOpen, ChartNoAxesCombined, Settings2 } from "lucide-react";
 
-type FarmModule = "cuadernos" | "analisis";
+type FarmModule = "cuadernos" | "analisis" | "configuracion";
 
 export function FarmModuleNav({ farmId, active }: { farmId: string; active: FarmModule }) {
   const items: Array<{ id: FarmModule; href: string; label: string; icon: React.ReactNode }> = [
     { id: "cuadernos", href: `/dashboard/${farmId}/cuaderno`, label: "Cuadernos", icon: <BookOpen aria-hidden="true" size={17} /> },
     { id: "analisis", href: `/dashboard/${farmId}/analisis`, label: "Análisis", icon: <ChartNoAxesCombined aria-hidden="true" size={17} /> },
+    { id: "configuracion", href: `/dashboard/${farmId}/configuracion`, label: "Configuración", icon: <Settings2 aria-hidden="true" size={17} /> },
   ];
 
   return (

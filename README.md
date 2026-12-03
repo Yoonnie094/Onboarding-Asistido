@@ -17,6 +17,8 @@ El proyecto está pensado para empezar con los datos reales que ya tiene cada ag
 
 Los campos que faltan se pueden completar más adelante. GAMAC no diagnostica la salud de los cultivos ni prescribe tratamientos; sus resúmenes dependen de la información disponible.
 
+También puedes probar con un campo de ejemplo privado y editable, e importar listas propias de muestreadores desde Excel o CSV.
+
 ## Tecnologías
 
 - Next.js 16, React 19 y TypeScript.
@@ -73,6 +75,8 @@ No ejecutes el archivo consolidado ni reinicies una base que contenga datos. Rev
 2. `supabase/migrations/20261109000100_onboarding_asistido.sql`
 3. `supabase/migrations/20261203000100_gamac_small_farm_mvp.sql`
 4. `supabase/migrations/20261203000200_importar_cuarteles_desde_cuaderno.sql`
+5. `supabase/migrations/20261203000300_demo_gamac.sql`
+6. `supabase/migrations/20261203000400_invitar_personas_al_campo.sql`
 
 Las migraciones SQL se pueden ejecutar desde el SQL Editor. El CLI del proyecto se puede consultar desde PowerShell con:
 

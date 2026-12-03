@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import type { Database } from "@/lib/database.types";
 import { BlockManager } from "@/features/field-book/block-manager";
+import { SamplerManager, type ExistingSampler } from "@/features/field-book/sampler-manager";
 
 type Entry = Database["public"]["Tables"]["field_entries"]["Row"];
 type CachedEntry = Entry & { syncState: "pending" | "synced" };
@@ -83,12 +84,14 @@ export function FieldBook({
   userId,
   initialEntries,
   initialBlocks,
+  initialSamplers,
 }: {
   farmId: string;
   farmName: string;
   userId: string;
   initialEntries: Entry[];
   initialBlocks: Pick<Database["public"]["Tables"]["blocks"]["Row"], "code" | "name" | "species" | "variety" | "rootstock" | "planting_year" | "density" | "area_ha" | "irrigation" | "geometry" | "source">[];
+  initialSamplers: ExistingSampler[];
 }) {
   const key = cacheKey(userId, farmId);
   const [entries, setEntries] = useState<CachedEntry[]>(initialEntries.map((entry) => ({ ...entry, syncState: "synced" })));
@@ -226,6 +229,7 @@ export function FieldBook({
   return (
     <div className="space-y-6">
       <BlockManager farmId={farmId} initialBlocks={initialBlocks} />
+      <SamplerManager blockCodes={initialBlocks.map((block) => block.code)} farmId={farmId} samplers={initialSamplers} />
 
       <section aria-live="polite" className={`flex flex-wrap items-center justify-between gap-3 rounded-xl border px-4 py-3 text-sm ${connection === "offline" || pendingCount > 0 ? "border-amber-300 bg-amber-50 text-amber-950" : "border-forest/20 bg-forest/5 text-forest-dark"}`}>
         <span>{statusText}</span>

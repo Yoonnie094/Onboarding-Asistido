@@ -286,6 +286,18 @@ export type Database = {
     };
     Views: Record<string, never>;
     Functions: {
+      invite_farm_member: {
+        Args: { p_farm_id: string; p_email: string; p_full_name: string | null; p_role: "administrador" | "agronomo" | "muestreador" };
+        Returns: Array<{ invitation_id: string; is_connected: boolean }>;
+      };
+      create_demo_farm: {
+        Args: Record<string, never>;
+        Returns: string;
+      };
+      import_farm_samplers: {
+        Args: { p_farm_id: string; p_samplers: Json };
+        Returns: number;
+      };
       save_farm_blocks: {
         Args: { p_farm_id: string; p_blocks: Json; p_sources?: Json };
         Returns: number;

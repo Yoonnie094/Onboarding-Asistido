@@ -12,6 +12,7 @@ import { InviteForm } from "@/features/onboarding/team/invite-form";
 import { InviteMessage } from "@/features/onboarding/team/invite-message";
 import { TeamList } from "@/features/onboarding/team/team-list";
 import { ownerByCode, sortCodes } from "@/features/onboarding/team/team-utils";
+import { SamplerImport } from "@/features/onboarding/team/sampler-import";
 
 export function EquipoStep({ sessionId, draft, update, goBack, finish, finishing, finishError }: StepProps) {
   const team = draft.team;
@@ -37,6 +38,13 @@ export function EquipoStep({ sessionId, draft, update, goBack, finish, finishing
     const next = [...team, invite];
     setTeam(next);
     if (invite.role === "muestreador") setSelectedIndex(next.length - 1);
+  }
+
+  function addInvites(invites: TeamInvite[]) {
+    const next = [...team, ...invites];
+    setTeam(next);
+    const lastSamplerIndex = next.map((invite) => invite.role).lastIndexOf("muestreador");
+    if (lastSamplerIndex >= 0) setSelectedIndex(lastSamplerIndex);
   }
 
   function changeInvite(index: number, patch: Partial<TeamInvite>) {
@@ -126,6 +134,8 @@ export function EquipoStep({ sessionId, draft, update, goBack, finish, finishing
             directo a tu campo y verá sus cuarteles asignados. GAMAC no envía invitaciones por correo automáticamente;
             puedes compartir el mensaje de invitación por WhatsApp o email.
           </p>
+
+          <SamplerImport blockCodes={blocks.map((block) => block.code)} onImport={addInvites} team={team} />
 
           <div className="grid gap-6 lg:grid-cols-2">
             <InviteForm onAdd={addInvite} team={team} />

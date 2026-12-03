@@ -55,6 +55,7 @@ export default async function FarmAnalysisPage({ params }: { params: Promise<{ f
   if (!farm) notFound();
 
   const context = objectValue(farm.context);
+  const isDemo = context.isDemo === true;
   const crop = stringValue(context.crop);
   const resources = objectValue(context.resources ?? null);
   const hasBlocks = stringValue(resources.has_blocks);
@@ -113,6 +114,7 @@ export default async function FarmAnalysisPage({ params }: { params: Promise<{ f
 
         <div className="mb-6 border-b border-border pb-6">
           <p className="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-forest">{farm.name}</p>
+          {isDemo ? <p className="mb-2 inline-flex rounded-full bg-harvest/15 px-3 py-1 text-xs font-semibold text-amber-900">Campo de ejemplo · los registros no son mediciones reales</p> : null}
           <h1 className="font-serif text-3xl font-bold tracking-tight sm:text-4xl">Análisis del campo</h1>
           <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">Un resumen sencillo a partir de los datos que has registrado en GAMAC.</p>
         </div>

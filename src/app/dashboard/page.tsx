@@ -5,6 +5,7 @@ import { requireAuthenticatedUser } from "@/lib/auth/require-user";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { AppHeader } from "@/features/dashboard/app-header";
 import { EmptyState } from "@/features/dashboard/ui";
+import { DemoFarmButton } from "@/features/dashboard/demo-farm-button";
 import type { Json } from "@/lib/database.types";
 
 export const dynamic = "force-dynamic";
@@ -14,6 +15,10 @@ function cropFromContext(value: Json): string | null {
   if (!value || typeof value !== "object" || Array.isArray(value)) return null;
   const crop = value.crop;
   return typeof crop === "string" && crop.trim() ? crop : null;
+}
+
+function isDemoFarm(value: Json): boolean {
+  return !!value && typeof value === "object" && !Array.isArray(value) && value.isDemo === true;
 }
 
 export default async function DashboardPage() {
@@ -73,7 +78,9 @@ export default async function DashboardPage() {
                   <span className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-mist text-forest transition group-hover:scale-105">
                     <Sprout aria-hidden="true" size={23} />
                   </span>
-                  <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Mi campo</span>
+                  <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                    Mi campo {isDemoFarm(farm.context) ? <span className="rounded-full bg-harvest/15 px-2 py-0.5 text-[10px] text-amber-800">Demo editable</span> : null}
+                  </span>
                   <h3 className="mt-1 font-serif text-2xl font-bold">{farm.name}</h3>
                   <p className="mt-1 text-sm text-muted-foreground">{[farm.commune, farm.region, cropFromContext(farm.context)].filter(Boolean).join(" · ") || "Puedes completar los datos cuando quieras."}</p>
                   <span aria-hidden="true" className="mt-auto flex justify-end pt-6 text-forest transition-transform group-hover:translate-x-1"><ArrowUpRight size={18} /></span>
@@ -82,11 +89,18 @@ export default async function DashboardPage() {
             ))}
           </ul>
         ) : (
-          <EmptyState
-            description="Empieza con el nombre, la región y la comuna de tu campo. El cultivo y otros datos los puedes completar más adelante."
-            title="Todavía no agregas un campo"
-            icon="🌱"
-          />
+          <div className="rounded-[1.4rem] border border-border bg-card p-6 shadow-sm sm:p-8">
+            <EmptyState
+              description="Empieza con el nombre, la región y la comuna de tu campo. El cultivo y otros datos los puedes completar más adelante."
+              title="Todavía no agregas un campo"
+              icon="🌱"
+            />
+            <div className="mt-5 flex flex-col justify-center gap-3 sm:flex-row">
+              <Link className="inline-flex min-h-11 items-center justify-center rounded-xl bg-forest px-5 text-sm font-semibold text-white hover:bg-forest-dark" href="/onboarding">Crear mi campo</Link>
+              <DemoFarmButton />
+            </div>
+            <p className="mt-3 text-center text-xs text-muted-foreground">El ejemplo se guarda en tu cuenta y puedes editar sus datos como si fueran tuyos.</p>
+          </div>
         )}
       </div>
     </main>

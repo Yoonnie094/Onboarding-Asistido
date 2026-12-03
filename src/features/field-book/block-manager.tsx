@@ -124,6 +124,7 @@ export function BlockManager({ farmId, initialBlocks }: { farmId: string; initia
       {notice ? <p className="mt-4 rounded-xl border border-forest/20 bg-mist px-4 py-3 text-sm text-forest-dark" role="status">{notice}</p> : null}
       {expanded ? <div className="mt-5 space-y-5 border-t border-border pt-5">
         <p className="max-w-2xl text-sm leading-6 text-muted-foreground">Sube el mapa exportado desde Google Earth o QGIS y/o una planilla Excel o CSV con los datos de tus cuarteles. Revisaremos los códigos y uniremos la información antes de guardarla.</p>
+        <p className="text-sm text-muted-foreground">Prueba con los <a className="font-semibold text-forest hover:underline" download href="/demo/cuarteles-ejemplo.kml">archivos KML</a>, <a className="font-semibold text-forest hover:underline" download href="/demo/cuarteles-ejemplo.geojson">GeoJSON</a> o <a className="font-semibold text-forest hover:underline" download href="/demo/cuarteles-ejemplo.xlsx">Excel de ejemplo</a>, o sube tus propios archivos.</p>
         <input accept=".kml,.geojson,.json,application/vnd.google-earth.kml+xml,application/geo+json,application/json" className="hidden" onChange={(event) => void handleMap(event)} ref={mapInput} type="file" />
         <input accept=".xlsx,.xlsm,.csv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" className="hidden" onChange={(event) => void handleSheet(event)} ref={sheetInput} type="file" />
         <div className="grid gap-3 sm:grid-cols-2">

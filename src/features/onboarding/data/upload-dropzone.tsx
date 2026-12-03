@@ -35,6 +35,21 @@ export function UploadDropzone({
     }
   }
 
+  async function loadExample() {
+    setError(null);
+    setLoading("Leyendo cuarteles-ejemplo.xlsx…");
+    try {
+      const response = await fetch("/demo/cuarteles-ejemplo.xlsx");
+      if (!response.ok) throw new Error("No encontramos la planilla de ejemplo.");
+      const file = new File([await response.blob()], "cuarteles-ejemplo.xlsx", { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+      onParsed(file.name, await parseSpreadsheetFile(file));
+    } catch (err) {
+      setError(err instanceof SpreadsheetError ? err.message : "No pudimos cargar la planilla de ejemplo.");
+    } finally {
+      setLoading(null);
+    }
+  }
+
   function onDrop(event: DragEvent<HTMLDivElement>) {
     event.preventDefault();
     setDragging(false);
@@ -113,8 +128,8 @@ export function UploadDropzone({
         >
           {showFields ? "Ocultar" : "¿Qué columnas necesita mi planilla?"}
         </button>
-        <span className="text-muted-foreground">
-          Descarga una plantilla vacía:{" "}
+        <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-muted-foreground">
+          Planilla de ejemplo: <button className="font-semibold text-forest hover:underline" onClick={() => void loadExample()} type="button">Probar ahora</button> · Descargar:{" "}
           <a className="font-semibold text-forest hover:underline" download href={TEMPLATE_CSV}>
             CSV
           </a>

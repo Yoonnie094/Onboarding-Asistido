@@ -68,6 +68,15 @@ export function CartografiaStep({ draft, update, goNext, goBack, skip }: StepPro
     void run("file", () => parseCartographyFile(file));
   }
 
+  function loadExample(format: "kml" | "geojson") {
+    void run("file", async () => {
+      const fileName = `/demo/cuarteles-ejemplo.${format}`;
+      const response = await fetch(fileName);
+      if (!response.ok) throw new Error("No encontramos el archivo de ejemplo.");
+      return parseCartographyFile({ name: `cuarteles-ejemplo.${format}`, text: await response.text() });
+    });
+  }
+
   function handleInput(event: ChangeEvent<HTMLInputElement>) {
     handleFile(event.target.files?.[0]);
     event.target.value = ""; // permite volver a elegir el mismo archivo
@@ -158,6 +167,10 @@ export function CartografiaStep({ draft, update, goNext, goBack, skip }: StepPro
             <Button className="mt-4" disabled={busy} onClick={() => inputRef.current?.click()} type="button">
               {loading === "file" ? "Leyendo…" : "Seleccionar archivo"}
             </Button>
+            <div className="mt-3 flex flex-wrap justify-center gap-3 text-xs">
+              <button className="font-semibold text-forest underline-offset-4 hover:underline" disabled={busy} onClick={() => loadExample("geojson")} type="button">Probar mapa GeoJSON de ejemplo</button>
+              <button className="font-semibold text-forest underline-offset-4 hover:underline" disabled={busy} onClick={() => loadExample("kml")} type="button">Probar mapa KML de ejemplo</button>
+            </div>
             <div className="mt-4 flex flex-wrap justify-center gap-2 text-xs text-muted-foreground">
               {[".kml", ".geojson", ".json"].map((ext) => (
                 <span className="rounded-full border border-border bg-card px-2.5 py-0.5 font-semibold" key={ext}>
