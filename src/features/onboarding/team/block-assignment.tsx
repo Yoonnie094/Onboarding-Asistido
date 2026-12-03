@@ -54,7 +54,7 @@ export function BlockAssignment({
 
   if (blocks.length === 0) {
     return (
-      <div className="rounded-2xl border border-dashed border-border bg-card p-6 text-sm text-muted">
+      <div className="rounded-2xl border border-dashed border-border bg-card p-6 text-sm text-muted-foreground">
         No cargaste cuarteles en los pasos anteriores, así que por ahora no hay nada que asignar. Puedes invitar a tu
         equipo igual y asignar cuarteles desde el panel cuando los cargues.
       </div>
@@ -68,7 +68,7 @@ export function BlockAssignment({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h3 className="text-base font-semibold">Asigna cuarteles a tus muestreadores</h3>
-          <p className="text-sm text-muted">
+          <p className="text-sm text-muted-foreground">
             {samplers.length === 0
               ? "Agrega al menos un muestreador para asignarle cuarteles."
               : selectedIsSampler
@@ -94,7 +94,7 @@ export function BlockAssignment({
               <button
                 aria-selected={active}
                 className={`flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm font-medium transition-colors ${
-                  active ? "border-foreground bg-foreground text-white" : "border-border bg-white hover:bg-mist"
+                  active ? "border-foreground bg-foreground text-white" : "border-border bg-card hover:bg-mist"
                 }`}
                 key={member.email}
                 onClick={() => onSelectInvite(index)}
@@ -103,7 +103,7 @@ export function BlockAssignment({
               >
                 <span className="size-3 rounded-full" style={{ backgroundColor: colorForInvite(index) }} />
                 {member.fullName || member.email}
-                <span className={active ? "text-white/70" : "text-muted"}>({member.blockCodes.length})</span>
+                <span className={active ? "text-white/70" : "text-muted-foreground"}>({member.blockCodes.length})</span>
               </button>
             );
           })}
@@ -120,11 +120,11 @@ export function BlockAssignment({
               onSelect={selectedIsSampler ? onToggle : undefined}
             />
           ) : (
-            <div className="flex h-40 items-center justify-center rounded-2xl border border-dashed border-border bg-mist p-4 text-center text-sm text-muted">
+            <div className="flex h-40 items-center justify-center rounded-2xl border border-dashed border-border bg-mist p-4 text-center text-sm text-muted-foreground">
               Tus cuarteles no tienen polígonos en el mapa. Asígnalos con los códigos de la derecha.
             </div>
           )}
-          <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted" aria-label="Leyenda del mapa">
+          <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground" aria-label="Leyenda del mapa">
             {samplers.map(({ member, index }) => (
               <li className="flex items-center gap-1.5" key={member.email}>
                 <span className="size-3 rounded-sm" style={{ backgroundColor: colorForInvite(index) }} />
@@ -160,7 +160,7 @@ export function BlockAssignment({
                 <button
                   aria-pressed={mine}
                   className={`flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-60 ${
-                    mine ? "text-white" : "bg-white hover:bg-mist"
+                    mine ? "text-white" : "bg-card hover:bg-mist"
                   }`}
                   disabled={!selectedIsSampler}
                   key={code}
@@ -183,7 +183,7 @@ export function BlockAssignment({
               );
             })}
           </div>
-          <p className="mt-3 text-xs text-muted">
+          <p className="mt-3 text-xs text-muted-foreground">
             Cada cuartel tiene un muestreador. Si eliges uno que ya tiene otro, se le reasigna al seleccionado.
           </p>
         </div>

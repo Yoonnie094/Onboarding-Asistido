@@ -31,7 +31,7 @@ export function StepFooter({
         ) : null}
         {onSkip ? (
           <button
-            className="text-sm font-semibold text-muted underline-offset-4 hover:text-forest hover:underline"
+            className="text-sm font-semibold text-muted-foreground underline-offset-4 hover:text-forest hover:underline"
             onClick={onSkip}
             type="button"
           >
@@ -43,7 +43,7 @@ export function StepFooter({
         <Button disabled={nextDisabled || busy} onClick={onNext} type="button">
           {busy ? "Guardando…" : `${nextLabel} →`}
         </Button>
-        {hint && nextDisabled ? <p className="text-xs text-muted sm:text-right">{hint}</p> : null}
+        {hint && nextDisabled ? <p className="text-xs text-muted-foreground sm:text-right">{hint}</p> : null}
       </div>
     </div>
   );

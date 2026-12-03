@@ -15,6 +15,7 @@ export type Database = {
         Row: {
           id: string;
           full_name: string | null;
+          username: string | null;
           job_title: string | null;
           phone: string | null;
           user_role: string | null;
@@ -24,6 +25,7 @@ export type Database = {
         Insert: {
           id: string;
           full_name?: string | null;
+          username?: string | null;
           job_title?: string | null;
           phone?: string | null;
           user_role?: string | null;
@@ -32,6 +34,7 @@ export type Database = {
         };
         Update: {
           full_name?: string | null;
+          username?: string | null;
           job_title?: string | null;
           phone?: string | null;
           user_role?: string | null;
@@ -190,6 +193,44 @@ export type Database = {
           },
         ];
       };
+      field_entries: {
+        Row: {
+          id: string;
+          farm_id: string;
+          created_by: string;
+          record_type: "labor" | "observation" | "irrigation" | "harvest" | "application" | "other";
+          note: string;
+          block_label: string | null;
+          quantity: number | null;
+          measure_unit: string | null;
+          recorded_on: string;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          farm_id: string;
+          created_by: string;
+          record_type: "labor" | "observation" | "irrigation" | "harvest" | "application" | "other";
+          note: string;
+          block_label?: string | null;
+          quantity?: number | null;
+          measure_unit?: string | null;
+          recorded_on?: string;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          record_type?: "labor" | "observation" | "irrigation" | "harvest" | "application" | "other";
+          note?: string;
+          block_label?: string | null;
+          quantity?: number | null;
+          measure_unit?: string | null;
+          recorded_on?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
       onboarding_sessions: {
         Row: {
           id: string;
@@ -245,8 +286,16 @@ export type Database = {
     };
     Views: Record<string, never>;
     Functions: {
+      save_farm_blocks: {
+        Args: { p_farm_id: string; p_blocks: Json; p_sources?: Json };
+        Returns: number;
+      };
       complete_onboarding: {
         Args: { p_session_id: string };
+        Returns: string;
+      };
+      create_personal_farm: {
+        Args: { p_name: string; p_region: string; p_commune: string; p_crop?: string | null; p_resources?: Json };
         Returns: string;
       };
       get_farm_team: {

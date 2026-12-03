@@ -25,7 +25,7 @@ export function Field({
         {required ? (
           <span className="text-xs font-semibold text-cherry">Obligatorio</span>
         ) : (
-          <span className="text-xs font-normal text-muted">Opcional</span>
+          <span className="text-xs font-normal text-muted-foreground">Opcional</span>
         )}
       </label>
       {children}
@@ -47,7 +47,7 @@ export function FieldError({ id, message }: { id?: string; message?: string | nu
 
 export function WhyText({ id, children }: { id?: string; children: ReactNode }) {
   return (
-    <p className="mt-1.5 text-xs leading-5 text-muted" id={id}>
+    <p className="mt-1.5 text-xs leading-5 text-muted-foreground" id={id}>
       <span className="font-semibold text-forest">Por qué lo pedimos: </span>
       {children}
     </p>
@@ -87,8 +87,8 @@ export function ChoiceCard({
       } ${
         selected
           ? "border-forest bg-forest/5 shadow-sm ring-1 ring-forest"
-          : "border-border bg-white hover:border-forest/50 hover:bg-mist/60"
-      } ${disabled ? "cursor-not-allowed opacity-45 hover:border-border hover:bg-white" : "cursor-pointer"}`}
+          : "border-border bg-card hover:border-forest/50 hover:bg-mist/60"
+      } ${disabled ? "cursor-not-allowed opacity-45 hover:border-border hover:bg-card" : "cursor-pointer"}`}
       disabled={disabled}
       onClick={onToggle}
       role={multi ? "checkbox" : "radio"}
@@ -99,20 +99,20 @@ export function ChoiceCard({
           aria-hidden="true"
           className={`flex shrink-0 items-center justify-center rounded-lg ${
             compact ? "h-8 w-8 text-lg" : "h-10 w-10 text-xl"
-          } ${selected ? "bg-white" : "bg-mist"}`}
+          } ${selected ? "bg-card" : "bg-mist"}`}
         >
           {icon}
         </span>
       ) : null}
       <span className="min-w-0 flex-1">
         <span className="block text-sm font-semibold text-foreground">{label}</span>
-        {description ? <span className="mt-0.5 block text-xs leading-5 text-muted">{description}</span> : null}
+        {description ? <span className="mt-0.5 block text-xs leading-5 text-muted-foreground">{description}</span> : null}
       </span>
       <span
         aria-hidden="true"
         className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center border text-[11px] font-bold ${
           multi ? "rounded-md" : "rounded-full"
-        } ${selected ? "border-forest bg-forest text-white" : "border-border bg-white text-transparent"}`}
+        } ${selected ? "border-forest bg-forest text-white" : "border-border bg-card text-transparent"}`}
       >
         ✓
       </span>
@@ -149,7 +149,7 @@ export function Question({
           </span>
           <div>
             <p className="font-semibold text-foreground">{title}</p>
-            {why ? <p className="mt-0.5 text-xs leading-5 text-muted">{why}</p> : null}
+            {why ? <p className="mt-0.5 text-xs leading-5 text-muted-foreground">{why}</p> : null}
           </div>
         </div>
         {aside}

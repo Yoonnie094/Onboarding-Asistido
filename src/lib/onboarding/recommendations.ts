@@ -76,8 +76,8 @@ export function getRecommendations(input: RecommendationInput): Recommendation[]
     recs.push({
       id: "historico-produccion",
       title: "Carga datos históricos de producción",
-      description: "Con 2 o más temporadas por cuartel podemos entrenar la predicción de cosecha.",
-      reason: "Indicaste que quieres predecir producción.",
+      description: "Cuando reúnas dos o más temporadas por cuartel, podrás comparar la cosecha entre temporadas.",
+      reason: "Indicaste que quieres anticipar la producción; empieza reuniendo registros históricos por cuartel.",
       priority: "media",
       icon: "🔮",
     });
@@ -108,7 +108,7 @@ export function getRecommendations(input: RecommendationInput): Recommendation[]
   if (op.countsSource === "cuaderno" || sources.includes("cuaderno")) {
     recs.push({
       id: "digitalizar-conteos",
-      title: "Digitaliza los conteos con CER Counter",
+      title: "Registra los conteos en terreno",
       description: "Reemplaza el cuaderno por la app móvil para evitar errores de transcripción.",
       reason: "Hoy registras conteos en cuaderno.",
       priority: "media",

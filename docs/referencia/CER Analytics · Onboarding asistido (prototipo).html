@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>CER Analytics · Onboarding asistido (prototipo)</title>
+<title>GAMAC · Configura tu campo (prototipo)</title>
 <style>
 :root{--bg:#f3f6f1;--card:#fff;--ink:#1c2b22;--mut:#5d6f63;--line:#d5ded6;--pri:#1f6b4a;--pri2:#e3f1ea;--err:#b3261e;--err2:#fbe9e7;--warn:#8a5a00;--ok:#1f6b4a;--cherry:#a4243b;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -62,7 +62,7 @@ tr.bad td input{border-color:var(--err);background:var(--err2)}
 </head>
 <body>
 <header>
-  <div class="brand">CER <span>Analytics</span> <small style="font-weight:400;font-size:13px;color:var(--mut)">· Configura tu fundo</small></div>
+  <div class="brand">GAMAC <small style="font-weight:400;font-size:13px;color:var(--mut)">· Organiza tu campo</small></div>
   <div class="timer">Tiempo de configuración<br><b id="tm">00:00</b> <span>de 10:00</span></div>
 </header>
 <main>
@@ -138,7 +138,7 @@ function draw(){
  }
  if(st.step==5){
   var s=Math.floor((Date.now()-t0)/1000);
-  h='<h2>Tu fundo está listo</h2><p class="sub">Los 5 cuarteles ya están disponibles en la app CER Counter y las invitaciones fueron enviadas a '+st.team.length+' muestreador(es).</p>'+
+  h='<h2>Tu campo está listo</h2><p class="sub">Los 5 cuarteles ya están organizados para comenzar a registrar tus datos en GAMAC. Invitaste a '+st.team.length+' colaborador(es).</p>'+
   '<div class="sum"><span class="pill o">5 cuarteles validados</span><span class="pill o">'+st.team.length+' invitaciones enviadas</span><span class="pill o">Configurado en '+Math.floor(s/60)+' min '+(s%60)+' s</span></div>'+
   '<label>¿Qué tan fácil fue configurar tu fundo?</label><div class="stars" role="group" aria-label="Calificación">'+[1,2,3,4,5].map(function(i){return '<button class="'+(i<=st.stars?'on':'')+'" onclick="st.stars='+i+';draw()" aria-label="'+i+' estrellas">\u2605</button>'}).join('')+'</div>'+
   (st.stars?'<p class="ok">Gracias. Tu respuesta nos ayuda a mejorar el proceso.</p>':'')+

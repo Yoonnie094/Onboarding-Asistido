@@ -1,4 +1,4 @@
-// Mapeo automático de columnas de la planilla a los campos de CER Analytics.
+// Mapeo automático de columnas de la planilla a los datos que guarda GAMAC.
 // 1) Coincidencia exacta con sinónimos  2) coincidencia parcial  3) inferencia por contenido.
 
 import {

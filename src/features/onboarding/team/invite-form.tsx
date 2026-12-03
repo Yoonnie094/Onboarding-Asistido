@@ -61,7 +61,7 @@ export function InviteForm({ team, onAdd }: { team: TeamInvite[]; onAdd: (invite
               setEmail(event.target.value);
               if (event.target.value.includes("@") && event.target.value.includes(".")) setTouched(true);
             }}
-            placeholder="nombre@empresa.cl"
+            placeholder="tucorreo@ejemplo.cl"
             type="email"
             value={email}
           />
@@ -82,14 +82,14 @@ export function InviteForm({ team, onAdd }: { team: TeamInvite[]; onAdd: (invite
               <button
                 aria-pressed={active}
                 className={`rounded-xl border px-3 py-2 text-left text-sm transition-colors ${
-                  active ? "border-forest bg-mist text-forest" : "border-border bg-white hover:bg-mist"
+                  active ? "border-forest bg-mist text-forest" : "border-border bg-card hover:bg-mist"
                 }`}
                 key={option.id}
                 onClick={() => setRole(option.id)}
                 type="button"
               >
                 <span className="block font-semibold">{option.label}</span>
-                <span className="block text-xs text-muted">{ROLE_HELP[option.id]}</span>
+                <span className="block text-xs text-muted-foreground">{ROLE_HELP[option.id]}</span>
               </button>
             );
           })}

@@ -20,7 +20,7 @@ export function buildInviteMessage(member: TeamInvite, farmName: string, registe
   const name = firstName(member.fullName);
   const farm = farmName.trim() || "nuestro fundo";
   const lines = [
-    `Hola${name ? ` ${name}` : ""}, te invité a ${farm} en CER Analytics.`,
+    `Hola${name ? ` ${name}` : ""}, te invité a colaborar en ${farm} usando GAMAC.`,
     `Regístrate con este correo (${member.email}) aquí: ${registerUrl}`,
   ];
   if (member.role === "muestreador" && member.blockCodes.length > 0) {
@@ -59,14 +59,14 @@ export function InviteMessage({ team, farmName }: { team: TeamInvite[]; farmName
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h3 className="text-base font-semibold">Mensaje de invitación</h3>
-          <p className="text-sm text-muted">
-            En esta demo no enviamos correos reales. Copia el mensaje y compártelo por WhatsApp o email.
+          <p className="text-sm text-muted-foreground">
+            Copia el mensaje y compártelo con esta persona por WhatsApp o email.
           </p>
         </div>
         {team.length > 1 ? (
           <select
             aria-label="Invitado"
-            className="rounded-lg border border-border bg-white px-2 py-1.5 text-sm"
+            className="rounded-lg border border-border bg-card px-2 py-1.5 text-sm"
             onChange={(event) => setActiveIndex(Number(event.target.value))}
             value={index}
           >
@@ -92,7 +92,7 @@ export function InviteMessage({ team, farmName }: { team: TeamInvite[]; farmName
           {copied === member.email ? "✓ Copiado" : "Copiar mensaje"}
         </button>
         <a
-          className="rounded-lg border border-border bg-white px-3 py-2 text-sm font-semibold hover:bg-mist"
+          className="rounded-lg border border-border bg-card px-3 py-2 text-sm font-semibold hover:bg-mist"
           href={`https://wa.me/?text=${encodeURIComponent(message)}`}
           rel="noreferrer"
           target="_blank"
@@ -100,8 +100,8 @@ export function InviteMessage({ team, farmName }: { team: TeamInvite[]; farmName
           Abrir en WhatsApp
         </a>
         <a
-          className="rounded-lg border border-border bg-white px-3 py-2 text-sm font-semibold hover:bg-mist"
-          href={`mailto:${member.email}?subject=${encodeURIComponent(`Invitación a ${farmName || "CER Analytics"}`)}&body=${encodeURIComponent(message)}`}
+          className="rounded-lg border border-border bg-card px-3 py-2 text-sm font-semibold hover:bg-mist"
+          href={`mailto:${member.email}?subject=${encodeURIComponent(`Invitación a ${farmName || "GAMAC"}`)}&body=${encodeURIComponent(message)}`}
         >
           Abrir en email
         </a>

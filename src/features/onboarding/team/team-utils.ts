@@ -17,7 +17,7 @@ export function isValidEmail(value: string): boolean {
 export function emailError(value: string, team: TeamInvite[], ignoreIndex?: number): string | null {
   const email = value.trim().toLowerCase();
   if (!email) return "Ingresa un correo.";
-  if (!isValidEmail(email)) return "Ese correo no parece válido (ej: nombre@empresa.cl).";
+  if (!isValidEmail(email)) return "Revisa el correo. Por ejemplo: tucorreo@ejemplo.cl.";
   const duplicate = team.some((member, index) => index !== ignoreIndex && member.email.toLowerCase() === email);
   if (duplicate) return "Ya invitaste a esta persona.";
   return null;
@@ -44,16 +44,6 @@ export function totalHectares(blocks: BlockRecord[]): number {
 
 export function formatHa(value: number): string {
   return value.toLocaleString("es-CL", { maximumFractionDigits: 1, minimumFractionDigits: value > 0 && value < 10 ? 1 : 0 });
-}
-
-/** Equipo de ejemplo para la demo: 2 muestreadores que se reparten los cuarteles. */
-export function buildDemoTeam(blockCodes: string[]): TeamInvite[] {
-  const codes = sortCodes(blockCodes);
-  const half = Math.ceil(codes.length / 2);
-  return [
-    { fullName: "Camila Rojas", email: "camila.rojas@example.com", role: "muestreador", blockCodes: codes.slice(0, half) },
-    { fullName: "Diego Muñoz", email: "diego.munoz@example.com", role: "muestreador", blockCodes: codes.slice(half) },
-  ];
 }
 
 export function firstName(fullName: string): string {

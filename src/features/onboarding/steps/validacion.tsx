@@ -128,7 +128,7 @@ export function ValidacionStep({ draft, update, goNext, goBack, skip }: StepProp
       <div>
         <div className="rounded-2xl border border-border bg-card p-6">
           <p className="font-serif text-xl font-semibold">No hay cuarteles para revisar</p>
-          <p className="mt-2 max-w-xl text-sm text-muted">
+          <p className="mt-2 max-w-xl text-sm text-muted-foreground">
             Omitiste el mapa y la planilla. Puedes continuar: tu fundo se creará sin cuarteles y podrás cargarlos más
             adelante desde la configuración del fundo. También puedes volver atrás y usar los archivos de ejemplo.
           </p>
@@ -149,7 +149,7 @@ export function ValidacionStep({ draft, update, goNext, goBack, skip }: StepProp
 
   return (
     <div className="space-y-6">
-      <p className="max-w-2xl text-sm text-muted">
+      <p className="max-w-2xl text-sm text-muted-foreground">
         Unimos tu {result.hasCartography ? "mapa" : ""}
         {result.hasCartography && result.hasSpreadsheet ? " y tu " : ""}
         {result.hasSpreadsheet ? "planilla" : ""} en <strong className="text-foreground">{result.entries.length} cuarteles</strong>.
@@ -169,13 +169,13 @@ export function ValidacionStep({ draft, update, goNext, goBack, skip }: StepProp
           />
         ) : (
           <section className="rounded-2xl border border-border bg-card p-5">
-            <p className="text-xs font-semibold uppercase tracking-wide text-muted">Solo mapa</p>
+            <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Solo mapa</p>
             <p className="mt-2 font-serif text-xl font-semibold">{result.entries.length} cuarteles desde tu cartografía</p>
-            <p className="mt-2 text-sm text-muted">
+            <p className="mt-2 text-sm text-muted-foreground">
               No subiste planilla, así que no calculamos el puntaje de calidad. Los cuarteles se crearán con su polígono
               y superficie; puedes completar variedad, año y densidad en la tabla o más adelante.
             </p>
-            <p className="mt-3 text-xs text-muted">Especie asumida: {speciesLabel(speciesDefault)}</p>
+            <p className="mt-3 text-xs text-muted-foreground">Especie asumida: {speciesLabel(speciesDefault)}</p>
           </section>
         )}
 
@@ -188,7 +188,7 @@ export function ValidacionStep({ draft, update, goNext, goBack, skip }: StepProp
                 highlightCodes={selectedCode ? [selectedCode] : []}
                 onSelect={selectFromMap}
               />
-              <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 px-1 text-xs text-muted">
+              <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 px-1 text-xs text-muted-foreground">
                 <Legend color={STATUS_COLORS.ok} label="Sin observaciones" />
                 <Legend color={STATUS_COLORS.warning} label="Advertencia" />
                 <Legend color={STATUS_COLORS.error} label="Error" />
@@ -196,7 +196,7 @@ export function ValidacionStep({ draft, update, goNext, goBack, skip }: StepProp
               </div>
             </>
           ) : (
-            <div className="flex h-full min-h-48 flex-col items-center justify-center rounded-xl bg-mist p-6 text-center text-sm text-muted">
+            <div className="flex h-full min-h-48 flex-col items-center justify-center rounded-xl bg-mist p-6 text-center text-sm text-muted-foreground">
               <p className="font-semibold text-foreground">Sin mapa de cuarteles</p>
               <p className="mt-1 max-w-xs">
                 Los cuarteles se crearán sin geometría. Puedes volver al paso Cartografía para subir tu KML o GeoJSON.
@@ -231,7 +231,7 @@ export function ValidacionStep({ draft, update, goNext, goBack, skip }: StepProp
             </button>
           ) : null}
           {editCount > 0 ? (
-            <button className="ml-auto text-sm font-semibold text-muted hover:text-forest" onClick={resetEdits} type="button">
+            <button className="ml-auto text-sm font-semibold text-muted-foreground hover:text-forest" onClick={resetEdits} type="button">
               Deshacer mis {editCount} correcciones
             </button>
           ) : null}
@@ -243,8 +243,8 @@ export function ValidacionStep({ draft, update, goNext, goBack, skip }: StepProp
           selectedKey={selectedKey}
           species={speciesDefault}
         />
-        <p className="mt-2 text-[11px] text-muted">
-          Reglas de validación de demostración (rangos de referencia, no reglas aprobadas por CER): año{" "}
+        <p className="mt-2 text-[11px] text-muted-foreground">
+          Rangos de referencia para revisar los datos ingresados: año{" "}
           1980–{new Date().getFullYear()}, densidad 100–5.000 plantas/ha, diferencia de superficie mapa/planilla ≤ 15%.
         </p>
       </section>

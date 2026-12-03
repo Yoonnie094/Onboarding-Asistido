@@ -22,7 +22,7 @@ const SOURCE_LABEL = {
 function cellClasses(issues: CheckedIssue[]) {
   if (issues.some((i) => i.severity === "error")) return "border-red-400 bg-red-50 text-red-900 focus:border-red-500";
   if (issues.length) return "border-amber-400 bg-amber-50 text-amber-900 focus:border-amber-500";
-  return "border-transparent bg-transparent hover:border-border focus:border-forest focus:bg-white";
+  return "border-transparent bg-transparent hover:border-border focus:border-forest focus:bg-card";
 }
 
 export function BlocksTable({
@@ -60,7 +60,7 @@ export function BlocksTable({
       </datalist>
 
       <table className="min-w-full text-left text-sm">
-        <thead className="bg-background text-xs font-semibold text-muted">
+        <thead className="bg-background text-xs font-semibold text-muted-foreground">
           <tr>
             <th className="w-8 px-2 py-2" />
             {COLUMNS.map((c) => (
@@ -74,7 +74,7 @@ export function BlocksTable({
         <tbody className="divide-y divide-border">
           {entries.length === 0 ? (
             <tr>
-              <td className="px-4 py-8 text-center text-sm text-muted" colSpan={COLUMNS.length + 2}>
+              <td className="px-4 py-8 text-center text-sm text-muted-foreground" colSpan={COLUMNS.length + 2}>
                 No hay cuarteles con problemas. ✓
               </td>
             </tr>
@@ -96,7 +96,7 @@ export function BlocksTable({
                     className={`mt-1.5 block h-2.5 w-2.5 rounded-full ${statusDot}`}
                     title={entry.status === "ok" ? "Sin observaciones" : entry.status === "error" ? "Con errores" : "Con advertencias"}
                   />
-                  {entry.rowNumber ? <span className="mt-1 block text-[10px] text-muted">#{entry.rowNumber}</span> : null}
+                  {entry.rowNumber ? <span className="mt-1 block text-[10px] text-muted-foreground">#{entry.rowNumber}</span> : null}
                 </td>
                 {COLUMNS.map((c) => {
                   const issues = entry.issues.filter((i) => i.field === c.field);
@@ -139,7 +139,7 @@ export function BlocksTable({
                         </button>
                       ) : null}
                       {c.field === "areaHa" && entry.mapAreaHa && !issues.length ? (
-                        <p className="mt-0.5 px-2 text-[10px] text-muted">mapa: {formatHa(entry.mapAreaHa)} ha</p>
+                        <p className="mt-0.5 px-2 text-[10px] text-muted-foreground">mapa: {formatHa(entry.mapAreaHa)} ha</p>
                       ) : null}
                     </td>
                   );

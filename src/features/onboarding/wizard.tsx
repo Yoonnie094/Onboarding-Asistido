@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState, type ComponentType } from "react";
 import { useRouter } from "next/navigation";
 import { Brand } from "@/components/brand";
+import { ThemeToggle } from "@/components/theme-toggle";
 import {
   completeOnboarding,
   discardOnboarding,
@@ -19,7 +20,7 @@ import {
 import { ContextPanel } from "@/features/onboarding/shell/context-panel";
 import { ONBOARDING_CSS } from "@/features/onboarding/shell/form";
 import { StepProgress } from "@/features/onboarding/shell/progress";
-import { AutosaveIndicator, Timer } from "@/features/onboarding/shell/status";
+import { AutosaveIndicator } from "@/features/onboarding/shell/status";
 import { useAutosave } from "@/features/onboarding/shell/use-autosave";
 import { PerfilStep } from "@/features/onboarding/steps/perfil";
 import { OperacionStep } from "@/features/onboarding/steps/operacion";
@@ -42,7 +43,7 @@ const STEP_COMPONENTS: Record<StepId, ComponentType<StepProps>> = {
 };
 
 const STEP_INTRO: Record<StepId, { subtitle: string; minutes: string }> = {
-  perfil: { subtitle: "Así adaptamos CER Analytics a tu trabajo. Toma menos de un minuto.", minutes: "~1 min" },
+  perfil: { subtitle: "Así adaptamos GAMAC a tu forma de trabajar. Toma menos de un minuto.", minutes: "~1 min" },
   operacion: {
     subtitle: "Unas pocas preguntas para personalizar tus análisis, alertas y recomendaciones.",
     minutes: "~1 min",
@@ -325,9 +326,10 @@ export function OnboardingWizard({
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3 sm:px-8">
           <Brand />
           <div className="flex items-center gap-3 sm:gap-5">
+            <ThemeToggle />
             <div className="hidden min-w-0 text-right sm:block">
               <p className="max-w-56 truncate text-sm font-semibold">{displayName || "Configurando tu fundo"}</p>
-              <p className="max-w-56 truncate text-xs text-muted">{userEmail ?? "Cuenta activa"}</p>
+              <p className="max-w-56 truncate text-xs text-muted-foreground">{userEmail ?? "Cuenta activa"}</p>
             </div>
             {isDone ? (
               <button
@@ -339,7 +341,7 @@ export function OnboardingWizard({
               </button>
             ) : (
               <button
-                className="inline-flex min-h-10 items-center rounded-lg border border-border bg-white px-3 text-xs font-semibold hover:bg-mist disabled:opacity-60"
+                className="inline-flex min-h-10 items-center rounded-lg border border-border bg-card px-3 text-xs font-semibold hover:bg-mist disabled:opacity-60"
                 disabled={leaving}
                 onClick={saveAndExit}
                 type="button"
@@ -354,11 +356,10 @@ export function OnboardingWizard({
           <div className="mb-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-forest">
               Paso {stepIndex + 1} de {ONBOARDING_STEPS.length}
-              <span className="ml-2 font-semibold normal-case tracking-normal text-muted">· {stepMeta.label}</span>
+              <span className="ml-2 font-semibold normal-case tracking-normal text-muted-foreground">· {stepMeta.label}</span>
             </p>
             <div className="flex flex-wrap items-center gap-3">
               {!isCompletedSession ? <AutosaveIndicator nowMs={nowMs} status={saveStatus} /> : null}
-              <Timer elapsedSeconds={elapsedSeconds} finished={isDone} />
             </div>
           </div>
           <StepProgress
@@ -399,9 +400,9 @@ export function OnboardingWizard({
             type="button"
           >
             <span>
-              <span className="text-forest">Perfil de contexto</span> · lo que CER Analytics va sabiendo
+              <span className="text-forest">Tu campo</span> · la información que vamos organizando
             </span>
-            <span aria-hidden="true" className="text-muted">
+            <span aria-hidden="true" className="text-muted-foreground">
               {mobilePanelOpen ? "▲" : "▼"}
             </span>
           </button>
@@ -419,7 +420,7 @@ export function OnboardingWizard({
             {!isDone ? (
             <div className="onb-reveal mb-6">
               <div className="flex flex-wrap items-center gap-2">
-                <p className="text-xs font-bold uppercase tracking-[0.16em] text-muted">
+                <p className="text-xs font-bold uppercase tracking-[0.16em] text-muted-foreground">
                   {stepIndex + 1}. {stepMeta.label}
                 </p>
                 {intro.minutes ? (
@@ -431,7 +432,7 @@ export function OnboardingWizard({
               <h1 className="mt-2 font-serif text-2xl font-bold tracking-tight sm:text-3xl" id="step-title">
                 {stepMeta.title}
               </h1>
-              <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">{intro.subtitle}</p>
+              <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">{intro.subtitle}</p>
             </div>
             ) : null}
             <div className="onb-reveal">

@@ -1,73 +1,107 @@
-# CER Analytics
+# GAMAC
 
-Aplicación web responsive para el acceso inicial y la futura configuración de fundos de CER Analytics. Esta primera fase contiene Next.js App Router, Supabase Auth y el esquema base con acceso de solo lectura a fundos/membresías asignados.
+**Gestión simple para tu campo.** GAMAC ayuda a pequeños agricultores a organizar la información de sus campos, sus cuarteles y las labores de cada temporada desde un solo lugar.
 
-## Requisitos locales
+El proyecto está pensado para empezar con los datos reales que ya tiene cada agricultor. No exige tener un mapa o una planilla para crear una cuenta o comenzar a usar el cuaderno.
 
-- Node.js 20.9 o posterior (el entorno de desarrollo usado para esta fase tiene Node.js 26.13.0).
-- npm 10 o posterior.
-- Un proyecto Supabase para probar autenticación y datos reales.
+## Qué puedes hacer
 
-## Ejecutar localmente
+- Crear una cuenta con correo verificado, nombre de usuario y contraseña.
+- Crear y administrar campos con su región y comuna.
+- Completar el perfil de la persona encargada del campo.
+- Cargar cuarteles desde un mapa KML o GeoJSON, una planilla Excel o CSV, o ambos. GAMAC revisa las columnas y cruza los datos con los polígonos por el código del cuartel.
+- Registrar labores, riegos, observaciones, aplicaciones y cosechas en el cuaderno. Los apuntes pueden incluir fecha, cuartel, cantidad y unidad.
+- Consultar un resumen del campo basado en los registros y datos que la persona ingresa.
+- Descargar los apuntes del cuaderno en CSV.
+- Seguir anotando temporalmente sin conexión: los apuntes nuevos quedan en el navegador y se sincronizan al volver a tener internet.
 
-1. Instala dependencias con `npm ci`.
-2. Copia `.env.example` como `.env.local` y completa la URL y la clave publicable de Supabase (ver la sección siguiente).
-3. Ejecuta `npm run dev` y abre `http://localhost:3000`.
-4. Ejecuta `npm run lint`, `npm run typecheck` y `npm run build` antes de publicar.
+Los campos que faltan se pueden completar más adelante. GAMAC no diagnostica la salud de los cultivos ni prescribe tratamientos; sus resúmenes dependen de la información disponible.
 
-Sin variables Supabase, las páginas de acceso y el estado de configuración siguen disponibles, pero registro, inicio de sesión y la ruta privada no pueden conectarse a un backend real.
+## Tecnologías
 
-## Conectar Supabase
+- Next.js 16, React 19 y TypeScript.
+- Supabase Auth y PostgreSQL con políticas de seguridad por usuario y campo (RLS).
+- Leaflet para visualizar los polígonos de los cuarteles.
+- Supabase CLI 3, instalado como dependencia de desarrollo del proyecto.
 
-### Proyecto nuevo
+## Requisitos
 
-1. Crea un proyecto en Supabase y espera a que la base esté disponible.
-2. En el panel de proyecto, copia el **Project URL** y la **Publishable key** (no una clave `service_role`/secret).
-3. Completa en `.env.local`:
+- Node.js 20.9 o posterior y npm.
+- Un proyecto Supabase para autenticación y datos reales.
+- Docker Desktop solo si quieres levantar toda la plataforma Supabase localmente con `supabase start`.
+
+## Ejecutar GAMAC
+
+1. Instala las dependencias:
+
+   ```bash
+   npm ci
+   ```
+
+2. Crea `.env.local` en la raíz y agrega las credenciales públicas del proyecto Supabase:
 
    ```dotenv
    NEXT_PUBLIC_SUPABASE_URL=https://<project-ref>.supabase.co
    NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=<publishable-key>
    ```
 
-4. En SQL Editor, revisa y ejecuta `supabase/migrations/20261106000100_foundation.sql`.
-5. En Authentication → URL Configuration, agrega `http://localhost:3000/auth/callback` a los Redirect URLs. Configura el Site URL según el entorno.
-6. Define si Supabase exigirá confirmación de correo y configura la entrega de emails. La app admite el flujo de confirmación al callback implementado.
+   Puedes partir desde `.env.example`. Nunca pongas una clave `service_role` o una clave secreta en una variable `NEXT_PUBLIC_*`.
 
-### Proyecto existente
+3. Inicia el servidor local:
 
-Antes de aplicar la migración, revisa si ya existen `public.profiles`, `public.farms`, `public.farm_memberships`, policies o triggers con estos nombres. La migración está versionada para la base de CER Analytics y no es una herramienta de reconciliación de esquemas; aplícala primero en un entorno de staging o adapta el esquema existente mediante una migración revisada. No elimines tablas ni desactives RLS para resolver conflictos.
+   ```bash
+   npm run dev
+   ```
 
-La migración crea los perfiles al registrar usuarios, habilita RLS y concede lectura únicamente del perfil propio, membresías propias y fundos con membresía activa. No concede escritura de fundos o membresías ni decide qué privilegios implica cada etiqueta de rol. Por eso una cuenta recién registrada verá el estado vacío hasta que exista una asignación creada mediante un proceso aprobado.
+4. Abre [http://localhost:3000](http://localhost:3000).
 
-Los archivos de variables locales (`.env.local`) no deben subirse a Git. `.env.example` solo contiene nombres de variables y se puede compartir.
+## Configurar Supabase
 
-## GitHub y Vercel
+### Proyecto nuevo
 
-El proyecto se prepara para GitHub, pero no se configuró remoto porque no se proporcionó una URL de repositorio. Crea un repositorio vacío y conecta su URL:
+1. Crea un proyecto en Supabase y copia el **Project URL** y la **Publishable key** a `.env.local`.
+2. En **Authentication → Providers → Email**, habilita el registro y la confirmación de correo.
+3. Si quieres que la confirmación sea con código, edita **Authentication → Email Templates → Confirm signup** para mostrar `{{ .Token }}`.
+4. En **Authentication → URL Configuration**, agrega las URL de tu aplicación, por ejemplo `http://localhost:3000/auth/callback` para desarrollo local y el dominio de producción para Vercel.
+5. Abre `supabase/gamac_nuevo_proyecto.sql` en el SQL Editor de Supabase y ejecútalo una sola vez. Este archivo consolida las tablas, funciones, políticas RLS y la carga de cuarteles. No ejecutes además las migraciones individualmente sobre esa base recién creada.
 
-```powershell
-git remote add origin <URL-del-repositorio>
-git branch -M main
-git add .
-git commit -m "Start CER Analytics foundation"
-git push -u origin main
+### Base de datos existente
+
+No ejecutes el archivo consolidado ni reinicies una base que contenga datos. Revisa primero cuáles cambios ya están aplicados y ejecuta únicamente las migraciones pendientes, en orden:
+
+1. `supabase/migrations/20261106000100_foundation.sql`
+2. `supabase/migrations/20261109000100_onboarding_asistido.sql`
+3. `supabase/migrations/20261203000100_gamac_small_farm_mvp.sql`
+4. `supabase/migrations/20261203000200_importar_cuarteles_desde_cuaderno.sql`
+
+Las migraciones SQL se pueden ejecutar desde el SQL Editor. El CLI del proyecto se puede consultar desde PowerShell con:
+
+```bash
+npx.cmd supabase --help
+npx.cmd supabase --version
 ```
 
-En Vercel, importa ese repositorio y añade `NEXT_PUBLIC_SUPABASE_URL` y `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` en los entornos Development, Preview y Production que se usarán. Después del despliegue, agrega la URL de producción y los dominios Preview que correspondan a los Redirect URLs de Supabase, con `/auth/callback`. Vercel detecta Next.js y utiliza el `package-lock.json` de npm.
+En otras terminales, usa `npx supabase`.
 
-No se requiere una clave privilegiada para esta fase. No configures una variable `NEXT_PUBLIC_*` con una clave secreta. La separación de datos depende de RLS en la base de datos, no de esconder botones en el frontend.
+Para levantar una instancia Supabase local también necesitas inicializar la configuración local y tener Docker Desktop funcionando. La aplicación puede conectarse directamente a un proyecto Supabase alojado sin ejecutar el stack local.
 
-## Esquema y alcance de la fase
+## Comandos del proyecto
 
-- Migración inicial: `profiles`, `farms`, `farm_memberships`, índice de consulta y policies RLS.
-- `farm_memberships.role` conserva un texto de rol sin catálogo ni privilegios definidos.
-- Sin políticas de escritura: la creación de fundos, gestión de miembros y asignaciones espera la aprobación de permisos de CER.
-- No se implementan importaciones, mapas, invitaciones ni reglas agronómicas en esta fase.
-- No hay aún un runner de pruebas automatizadas; cuando se conecte Supabase, se debe comprobar Auth y aislamiento con dos usuarios y dos fundos de prueba.
+```bash
+npm run dev        # desarrollo local
+npm run lint       # revisión de estilo y errores comunes
+npm run typecheck  # comprobación de TypeScript
+npm run build      # compilación de producción
+npm run start      # servidor de producción compilado
+```
 
-## Herramientas revisadas
+Si PowerShell bloquea los scripts `npm` o `npx`, ejecuta sus equivalentes `npm.cmd` y `npx.cmd`.
 
-Node.js, npm y Git están instalados. No se encontraron Supabase CLI, Vercel CLI, Docker ni cliente `psql` en el PATH. La migración puede aplicarse desde SQL Editor; para versionar y aplicar migraciones desde CLI, sigue la [guía oficial de Supabase CLI](https://supabase.com/docs/guides/local-development/cli/getting-started). Para publicar desde GitHub, consulta [Deploying Git Repositories with Vercel](https://vercel.com/docs/git). El proyecto no incluye datos de demostración.
+## Despliegue en Vercel
 
-La integración SSR usa `@supabase/ssr` 0.12.7, el helper oficial documentado por Supabase para sesiones en cookies. La documentación del paquete todavía lo etiqueta como beta; está fijado a una versión exacta y debe revisarse al actualizar, porque su API puede cambiar.
+Conecta el repositorio GitHub a Vercel y configura estas variables en los entornos que usarás (**Production**, **Preview** y/o **Development**):
+
+- `NEXT_PUBLIC_SUPABASE_URL`
+- `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
+
+Después de agregar o cambiar variables, vuelve a desplegar para que el nuevo despliegue las reciba. Agrega el dominio de Vercel a las URL permitidas de Supabase Auth y a sus Redirect URLs. No publiques `.env.local` ni claves secretas en GitHub.

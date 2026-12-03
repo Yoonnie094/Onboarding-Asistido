@@ -7,17 +7,15 @@ import { StepFooter } from "@/features/onboarding/step-footer";
 import {
   CartographyParseError,
   parseCartographyFile,
-  parseCartographyText,
   totalAreaHa,
   type CartographyParseResult,
 } from "@/lib/onboarding/cartography";
-import { DEMO_FILES } from "@/lib/onboarding/catalogs";
 import { formatHa } from "@/lib/onboarding/geo";
 import type { StepProps } from "@/lib/onboarding/types";
 
 const ACCEPT = ".kml,.geojson,.json,application/vnd.google-earth.kml+xml,application/geo+json,application/json";
 
-type LoadingSource = "file" | "demo-geojson" | "demo-kml" | null;
+type LoadingSource = "file" | null;
 
 function formatLabel(format: "geojson" | "kml") {
   return format === "kml" ? "KML (Google Earth)" : "GeoJSON";
@@ -81,16 +79,6 @@ export function CartografiaStep({ draft, update, goNext, goBack, skip }: StepPro
     handleFile(event.dataTransfer.files?.[0]);
   }
 
-  function loadDemo(kind: "geojson" | "kml") {
-    const url = DEMO_FILES[kind];
-    void run(kind === "kml" ? "demo-kml" : "demo-geojson", async () => {
-      const response = await fetch(url, { cache: "no-store" });
-      if (!response.ok) throw new CartographyParseError("No encontramos el archivo de ejemplo en el servidor.");
-      const name = url.split("/").pop() ?? `cuarteles-demo.${kind}`;
-      return parseCartographyText(name, await response.text());
-    });
-  }
-
   function removeMap() {
     update({ cartography: null });
     setSelected(null);
@@ -118,7 +106,7 @@ export function CartografiaStep({ draft, update, goNext, goBack, skip }: StepPro
     <div>
       <input accept={ACCEPT} className="hidden" onChange={handleInput} ref={inputRef} type="file" />
 
-      <p className="max-w-2xl text-sm leading-6 text-muted">
+      <p className="max-w-2xl text-sm leading-6 text-muted-foreground">
         Si tienes el mapa de tus cuarteles en Google Earth o QGIS, súbelo aquí y lo verás sobre la imagen satelital.
         Cada polígono se une con tu planilla <span className="font-semibold text-foreground">por el código de cuartel</span>{" "}
         (por ejemplo, <code className="rounded bg-mist px-1 text-forest">C-01</code>).
@@ -134,7 +122,7 @@ export function CartografiaStep({ draft, update, goNext, goBack, skip }: StepPro
       {!hasData ? (
         <>
           {cartography?.skipped ? (
-            <div className="mt-5 rounded-xl border border-border bg-mist/60 px-4 py-3 text-sm text-muted">
+            <div className="mt-5 rounded-xl border border-border bg-mist/60 px-4 py-3 text-sm text-muted-foreground">
               Dejaste el mapa para después. Puedes subirlo ahora o seguir sin él.
             </div>
           ) : null}
@@ -166,13 +154,13 @@ export function CartografiaStep({ draft, update, goNext, goBack, skip }: StepPro
             <p className="mt-4 font-serif text-xl text-foreground">
               {loading === "file" ? "Leyendo tu mapa…" : "Arrastra aquí tu archivo de cuarteles"}
             </p>
-            <p className="mt-1 text-sm text-muted">o elígelo desde tu computador</p>
+            <p className="mt-1 text-sm text-muted-foreground">o elígelo desde tu computador</p>
             <Button className="mt-4" disabled={busy} onClick={() => inputRef.current?.click()} type="button">
               {loading === "file" ? "Leyendo…" : "Seleccionar archivo"}
             </Button>
-            <div className="mt-4 flex flex-wrap justify-center gap-2 text-xs text-muted">
+            <div className="mt-4 flex flex-wrap justify-center gap-2 text-xs text-muted-foreground">
               {[".kml", ".geojson", ".json"].map((ext) => (
-                <span className="rounded-full border border-border bg-white px-2.5 py-0.5 font-semibold" key={ext}>
+                <span className="rounded-full border border-border bg-card px-2.5 py-0.5 font-semibold" key={ext}>
                   {ext}
                 </span>
               ))}
@@ -180,24 +168,9 @@ export function CartografiaStep({ draft, update, goNext, goBack, skip }: StepPro
             </div>
           </div>
 
-          <div className="mt-4 flex flex-col gap-3 rounded-2xl border border-border bg-card p-4 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <p className="text-sm font-semibold text-foreground">¿No tienes un mapa a mano?</p>
-              <p className="text-xs text-muted">Prueba con el Fundo Santa Elena: 10 cuarteles de cerezo en Rengo.</p>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              <Button disabled={busy} onClick={() => loadDemo("geojson")} type="button" variant="secondary">
-                {loading === "demo-geojson" ? "Cargando…" : "Usar mapa de ejemplo (GeoJSON)"}
-              </Button>
-              <Button disabled={busy} onClick={() => loadDemo("kml")} type="button" variant="secondary">
-                {loading === "demo-kml" ? "Cargando…" : "Usar mapa de ejemplo (KML)"}
-              </Button>
-            </div>
-          </div>
-
           <details className="group mt-4 rounded-2xl border border-border bg-card px-4 py-3 text-sm">
             <summary className="cursor-pointer select-none font-semibold text-forest">¿Cómo exporto el mapa de mis cuarteles?</summary>
-            <ul className="mt-3 space-y-2 text-muted">
+            <ul className="mt-3 space-y-2 text-muted-foreground">
               <li>
                 <span className="font-semibold text-foreground">Google Earth:</span> clic derecho sobre la carpeta de tus
                 cuarteles → «Guardar lugar como…» → formato KML.
@@ -213,7 +186,7 @@ export function CartografiaStep({ draft, update, goNext, goBack, skip }: StepPro
             </ul>
           </details>
 
-          <p className="mt-4 text-xs text-muted">
+          <p className="mt-4 text-xs text-muted-foreground">
             ¿No tienes el mapa ahora? Usa «Completar después»: podrás dibujar o subir el mapa más adelante desde el panel del
             fundo, y tus cuarteles igual se crearán desde la planilla.
           </p>
@@ -229,7 +202,7 @@ export function CartografiaStep({ draft, update, goNext, goBack, skip }: StepPro
                 <p className="font-semibold text-foreground">
                   Leímos {features.length} {features.length === 1 ? "cuartel" : "cuarteles"} · {formatHa(total)}
                 </p>
-                <p className="text-xs text-muted">
+                <p className="text-xs text-muted-foreground">
                   {cartography.fileName} · {formatLabel(cartography.format)}
                 </p>
               </div>
@@ -238,7 +211,7 @@ export function CartografiaStep({ draft, update, goNext, goBack, skip }: StepPro
               <Button disabled={busy} onClick={() => inputRef.current?.click()} type="button" variant="secondary">
                 {loading === "file" ? "Leyendo…" : "Reemplazar archivo"}
               </Button>
-              <button className="text-sm font-semibold text-muted underline-offset-4 hover:text-cherry hover:underline" onClick={removeMap} type="button">
+              <button className="text-sm font-semibold text-muted-foreground underline-offset-4 hover:text-cherry hover:underline" onClick={removeMap} type="button">
                 Quitar
               </button>
             </div>
@@ -252,7 +225,7 @@ export function CartografiaStep({ draft, update, goNext, goBack, skip }: StepPro
               { label: "Formato", value: cartography.format === "kml" ? "KML" : "GeoJSON" },
             ].map((item) => (
               <div className="rounded-2xl border border-border bg-card px-4 py-3" key={item.label}>
-                <dt className="text-xs font-semibold uppercase tracking-wide text-muted">{item.label}</dt>
+                <dt className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{item.label}</dt>
                 <dd className="mt-1 font-serif text-2xl text-forest">{item.value}</dd>
               </div>
             ))}
@@ -285,7 +258,7 @@ export function CartografiaStep({ draft, update, goNext, goBack, skip }: StepPro
             />
 
             <div className="overflow-hidden rounded-2xl border border-border bg-card">
-              <div className="flex items-center justify-between border-b border-border px-4 py-2.5 text-xs font-semibold uppercase tracking-wide text-muted">
+              <div className="flex items-center justify-between border-b border-border px-4 py-2.5 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                 <span>Código</span>
                 <span>Superficie</span>
               </div>
@@ -303,7 +276,7 @@ export function CartografiaStep({ draft, update, goNext, goBack, skip }: StepPro
                       >
                         <span className="min-w-0">
                           <span className={`block font-semibold ${f.code.startsWith("SIN-CODIGO") ? "text-cherry" : "text-forest"}`}>{f.code}</span>
-                          {f.name ? <span className="block truncate text-xs text-muted">{f.name}</span> : null}
+                          {f.name ? <span className="block truncate text-xs text-muted-foreground">{f.name}</span> : null}
                         </span>
                         <span className="shrink-0 tabular-nums text-foreground">{formatHa(f.areaHa)}</span>
                       </button>
@@ -314,7 +287,7 @@ export function CartografiaStep({ draft, update, goNext, goBack, skip }: StepPro
             </div>
           </div>
 
-          <p className="mt-3 text-xs text-muted">
+          <p className="mt-3 text-xs text-muted-foreground">
             Toca un cuartel en el mapa o en la lista para destacarlo. En el siguiente paso uniremos cada polígono con su fila de
             la planilla usando el código.
           </p>

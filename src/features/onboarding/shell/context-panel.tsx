@@ -34,7 +34,7 @@ function blockStats(draft: OnboardingDraft) {
   return { total, withGeometry, mapAreaHa, assigned, features: features.length, rows: rows.length };
 }
 
-/** Objeto "perfil de contexto" que CER Analytics construye a partir de las respuestas. */
+/** Resumen del campo que GAMAC construye a partir de las respuestas. */
 export function buildContextProfile(draft: OnboardingDraft, elapsedSeconds: number) {
   const stats = blockStats(draft);
   const op = draft.operation;
@@ -199,7 +199,7 @@ export function ContextPanel({
         <div className="flex items-start justify-between gap-3">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-forest">Perfil de contexto</p>
-            <h2 className="mt-1 font-serif text-lg font-bold leading-snug">Lo que CER Analytics sabe de tu operación</h2>
+            <h2 className="mt-1 font-serif text-lg font-bold leading-snug">Lo que sabemos de tu campo</h2>
           </div>
           <span className="rounded-full bg-mist px-2.5 py-1 text-xs font-bold text-forest tabular-nums">
             {known}/{rows.length}
@@ -208,7 +208,7 @@ export function ContextPanel({
         <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-mist">
           <div className="h-full rounded-full bg-forest transition-all duration-500" style={{ width: `${percent}%` }} />
         </div>
-        <p className="mt-2 text-xs leading-5 text-muted">
+        <p className="mt-2 text-xs leading-5 text-muted-foreground">
           Cada respuesta ajusta tus alertas, reportes y recomendaciones. Se actualiza en vivo.
         </p>
 
@@ -224,13 +224,13 @@ export function ContextPanel({
                   {row.icon}
                 </dt>
                 <dd className="min-w-0 flex-1">
-                  <p className="text-[11px] font-semibold uppercase tracking-wide text-muted">{row.label}</p>
+                  <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">{row.label}</p>
                   {row.value ? (
                     <p className="onb-flash text-sm font-semibold leading-5 text-foreground" key={row.value}>
                       {row.value}
                     </p>
                   ) : (
-                    <p className="text-sm italic leading-5 text-muted/70">Aún no lo sabemos</p>
+                    <p className="text-sm italic leading-5 text-muted-foreground/70">Aún no lo sabemos</p>
                   )}
                 </dd>
               </div>
@@ -240,7 +240,7 @@ export function ContextPanel({
 
         <button
           aria-pressed={showJson}
-          className="mt-4 inline-flex items-center gap-1.5 rounded-lg border border-border px-2.5 py-1.5 text-xs font-semibold text-muted hover:border-forest hover:text-forest"
+          className="mt-4 inline-flex items-center gap-1.5 rounded-lg border border-border px-2.5 py-1.5 text-xs font-semibold text-muted-foreground hover:border-forest hover:text-forest"
           onClick={() => setShowJson((value) => !value)}
           type="button"
         >
@@ -267,7 +267,7 @@ export function ContextPanel({
                       </span>
                     ) : null}
                   </p>
-                  <p className="text-xs leading-5 text-muted">{rec.reason}</p>
+                  <p className="text-xs leading-5 text-muted-foreground">{rec.reason}</p>
                 </div>
               </li>
             ))}
@@ -277,7 +277,7 @@ export function ContextPanel({
 
       {canDiscard && onDiscard ? (
         <button
-          className="w-full text-center text-xs font-semibold text-muted underline-offset-4 hover:text-cherry hover:underline"
+          className="w-full text-center text-xs font-semibold text-muted-foreground underline-offset-4 hover:text-cherry hover:underline"
           onClick={onDiscard}
           type="button"
         >

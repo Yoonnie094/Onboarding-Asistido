@@ -1,7 +1,6 @@
 // Validación y cruce mapa <-> planilla de los cuarteles.
 //
-// IMPORTANTE: estas reglas son de DEMOSTRACIÓN para la clase. No son reglas de calidad
-// aprobadas por CER; los rangos de referencia están en VALIDATION_RANGES (catalogs.ts).
+// Estas reglas de consistencia revisan datos incompletos o atípicos; no son un diagnóstico agronómico.
 //
 // Correcciones en línea: el paso "validacion" guarda las ediciones del usuario en un campo
 // OPCIONAL adicional `draft.spreadsheet.edits` (ver SpreadsheetDraftWithEdits). No modifica

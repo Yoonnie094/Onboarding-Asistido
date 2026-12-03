@@ -2,7 +2,7 @@
 
 .cer-map .leaflet-container {
   font-family: inherit;
-  background: #dfe7df;
+  background: var(--muted);
 }
 
 .cer-map .leaflet-tooltip.cer-block-label {
@@ -32,23 +32,28 @@
 
 .cer-map .leaflet-popup-content-wrapper {
   border-radius: 14px;
+  background: var(--card);
   box-shadow: 0 10px 30px rgb(28 43 34 / 22%);
+}
+
+.cer-map .leaflet-popup-tip {
+  background: var(--card);
 }
 
 .cer-map .leaflet-popup-content {
   margin: 12px 14px;
   font-size: 13px;
   line-height: 1.45;
-  color: #1c2b22;
+  color: var(--foreground);
 }
 
 .cer-map .cer-popup-code {
   display: inline-block;
   margin-bottom: 2px;
   border-radius: 999px;
-  background: #e8f0e9;
+  background: var(--mist);
   padding: 1px 8px;
-  color: #1f6b4a;
+  color: var(--forest);
   font-size: 11px;
   font-weight: 700;
 }
@@ -63,7 +68,7 @@
   margin: 6px 0 0;
   padding: 0;
   list-style: none;
-  color: #617267;
+  color: var(--muted-foreground);
 }
 
 .cer-map .leaflet-control-attribution {

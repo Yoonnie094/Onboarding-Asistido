@@ -40,7 +40,7 @@ export function EaseSurvey({ sessionId }: { sessionId: string }) {
           <span className="text-border">{"★".repeat(5 - rating)}</span>
         </p>
         <h3 className="mt-2 text-base font-semibold">¡Gracias por tu opinión!</h3>
-        <p className="text-sm text-muted">Nos ayuda a que configurar un fundo sea cada vez más simple.</p>
+        <p className="text-sm text-muted-foreground">Nos ayuda a que configurar un fundo sea cada vez más simple.</p>
       </section>
     );
   }
@@ -71,7 +71,7 @@ export function EaseSurvey({ sessionId }: { sessionId: string }) {
             </button>
           ))}
         </div>
-        <span className="text-sm font-medium text-muted">{shown ? LABELS[shown] : "Elige de 1 a 5"}</span>
+        <span className="text-sm font-medium text-muted-foreground">{shown ? LABELS[shown] : "Elige de 1 a 5"}</span>
       </div>
       <label className="mt-4 block text-sm font-medium">
         Comentario (opcional)

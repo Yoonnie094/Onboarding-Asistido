@@ -12,7 +12,7 @@ export function Button({
   const variantClasses =
     variant === "primary"
       ? "border-forest bg-forest text-white hover:bg-forest-dark disabled:bg-forest/60"
-      : "border-border bg-white text-foreground hover:bg-mist disabled:bg-white";
+      : "border-border bg-card text-foreground hover:bg-mist disabled:bg-card";
 
   return (
     <button

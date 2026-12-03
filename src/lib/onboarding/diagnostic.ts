@@ -25,7 +25,7 @@ export const DIAGNOSTIC_QUESTIONS: readonly DiagnosticQuestion[] = [
       { value: 3, label: "Planillas compartidas en la nube" },
       { value: 4, label: "App o sistema conectado" },
     ],
-    advice: "Digitaliza los conteos en terreno con CER Counter para eliminar la transcripción desde papel.",
+    advice: "Registra los conteos en terreno desde el teléfono para evitar transcribirlos desde el papel.",
   },
   {
     id: "cartografia",

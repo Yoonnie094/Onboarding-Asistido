@@ -30,7 +30,7 @@ export function QualityCard({
     <section className="rounded-2xl border border-border bg-card p-5">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wide text-muted">Calidad de los datos</p>
+          <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Calidad de los datos</p>
           <p className={`mt-1 text-sm font-semibold ${tone.text}`}>{tone.label}</p>
         </div>
         {delta > 0 ? (
@@ -57,7 +57,7 @@ export function QualityCard({
         </span>
       </div>
       {initialScore !== null && initialScore !== score ? (
-        <p className="mt-1 text-xs text-muted">Al importar: {initialScore}%</p>
+        <p className="mt-1 text-xs text-muted-foreground">Al importar: {initialScore}%</p>
       ) : null}
 
       <dl className="mt-4 grid grid-cols-3 gap-2 text-center">
@@ -74,7 +74,7 @@ export function QualityCard({
           <dd className="text-xl font-semibold tabular-nums text-red-900">{quality.errorCount}</dd>
         </div>
       </dl>
-      <p className="mt-2 text-[11px] text-muted">
+      <p className="mt-2 text-[11px] text-muted-foreground">
         {quality.rowCount} filas revisadas · filas sin observaciones valen 100%, con advertencias 70% y con errores 0%.
       </p>
 
@@ -97,7 +97,7 @@ export function QualityCard({
                 <span className="min-w-0">
                   <span className="font-semibold text-foreground">{group.label}</span>
                   {group.codes.length ? (
-                    <span className="block truncate text-xs text-muted">{group.codes.join(", ")}</span>
+                    <span className="block truncate text-xs text-muted-foreground">{group.codes.join(", ")}</span>
                   ) : null}
                 </span>
               </button>

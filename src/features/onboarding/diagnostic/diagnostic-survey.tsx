@@ -162,10 +162,10 @@ export function DiagnosticSurvey({
         <h2 className="mt-1 font-serif text-2xl font-bold tracking-tight sm:text-3xl" id="diagnostic-title">
           Madurez digital de tu operación
         </h2>
-        <p className="mt-1.5 max-w-2xl text-sm leading-6 text-muted">
+        <p className="mt-1.5 max-w-2xl text-sm leading-6 text-muted-foreground">
           {phase === "result"
-            ? "Así está hoy tu operación. Con esto, el equipo de CER adapta el acompañamiento a tu realidad."
-            : "6 preguntas rápidas para que el equipo de CER adapte el acompañamiento a tu realidad. No hay respuestas correctas: responde cómo trabajan hoy."}
+            ? "Así está hoy tu campo. Con esto podemos adaptar las recomendaciones a tu realidad."
+            : "6 preguntas rápidas para conocer cómo trabajas hoy y adaptar las recomendaciones a tu campo. No hay respuestas correctas."}
         </p>
       </div>
     </div>
@@ -182,7 +182,7 @@ export function DiagnosticSurvey({
           <h2 className="mt-1 text-base font-semibold" id="diagnostic-later-title">
             Te falta 1 minuto para conocer la madurez digital de tu fundo
           </h2>
-          <p className="text-sm text-muted">Con tus respuestas, CER adapta el acompañamiento a tu realidad.</p>
+          <p className="text-sm text-muted-foreground">Con tus respuestas, adaptamos GAMAC a la realidad de tu campo.</p>
         </div>
         <Button className="shrink-0" onClick={() => setPhase(result ? "result" : "questions")} type="button">
           Responder ahora
@@ -222,7 +222,7 @@ export function DiagnosticSurvey({
               </Button>
               {pending ? (
                 <button
-                  className="text-sm font-semibold text-muted underline-offset-4 hover:text-forest hover:underline"
+                  className="text-sm font-semibold text-muted-foreground underline-offset-4 hover:text-forest hover:underline"
                   onClick={() => {
                     setResult(pending);
                     setSaved(false);
@@ -234,7 +234,7 @@ export function DiagnosticSurvey({
                 </button>
               ) : null}
               <button
-                className="text-sm font-semibold text-muted underline-offset-4 hover:text-forest hover:underline"
+                className="text-sm font-semibold text-muted-foreground underline-offset-4 hover:text-forest hover:underline"
                 onClick={() => setPhase("questions")}
                 type="button"
               >
@@ -248,7 +248,7 @@ export function DiagnosticSurvey({
               <span className="text-forest" aria-live="polite">
                 Pregunta {index + 1} de {TOTAL}
               </span>
-              <span className="text-muted">
+              <span className="text-muted-foreground">
                 {answeredCount} de {TOTAL} respondidas
               </span>
             </div>
@@ -293,7 +293,7 @@ export function DiagnosticSurvey({
                       className={`group flex min-h-16 w-full items-center gap-3 rounded-xl border px-4 py-3 text-left transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest ${
                         selected
                           ? "border-forest bg-forest/5 shadow-sm ring-1 ring-forest"
-                          : "border-border bg-white hover:border-forest/50 hover:bg-mist/60"
+                          : "border-border bg-card hover:border-forest/50 hover:bg-mist/60"
                       }`}
                       key={option.value}
                       onClick={() => choose(option.value)}
@@ -313,7 +313,7 @@ export function DiagnosticSurvey({
                       <span
                         aria-hidden="true"
                         className={`flex size-5 shrink-0 items-center justify-center rounded-full border text-[11px] font-bold ${
-                          selected ? "border-forest bg-forest text-white" : "border-border bg-white text-transparent"
+                          selected ? "border-forest bg-forest text-white" : "border-border bg-card text-transparent"
                         }`}
                       >
                         ✓
@@ -322,7 +322,7 @@ export function DiagnosticSurvey({
                   );
                 })}
               </div>
-              <p className="mt-2 hidden text-xs text-muted sm:block">
+              <p className="mt-2 hidden text-xs text-muted-foreground sm:block">
                 Atajo: presiona 1, 2, 3 o 4 para responder. Avanzamos solos al elegir.
               </p>
             </div>
@@ -331,7 +331,7 @@ export function DiagnosticSurvey({
               <div className="flex items-center gap-4">
                 {result ? (
                   <button
-                    className="text-sm font-semibold text-muted underline-offset-4 hover:text-forest hover:underline"
+                    className="text-sm font-semibold text-muted-foreground underline-offset-4 hover:text-forest hover:underline"
                     onClick={cancelRestart}
                     type="button"
                   >
@@ -339,7 +339,7 @@ export function DiagnosticSurvey({
                   </button>
                 ) : (
                   <button
-                    className="text-sm font-semibold text-muted underline-offset-4 hover:text-forest hover:underline"
+                    className="text-sm font-semibold text-muted-foreground underline-offset-4 hover:text-forest hover:underline"
                     onClick={() => {
                       clearTimer();
                       setPhase("later");

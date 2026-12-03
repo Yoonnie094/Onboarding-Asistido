@@ -1,5 +1,5 @@
-// Catálogos de dominio para el onboarding (demo de clase).
-// No son reglas agronómicas aprobadas por CER: son valores de referencia para la demostración.
+// Catálogos de dominio para configurar campos y revisar sus datos.
+// Valores de referencia para revisar consistencia; no son recomendaciones agronómicas.
 
 type Option<Id extends string> = { id: Id; label: string; description?: string; icon?: string };
 
@@ -50,7 +50,7 @@ export const DATA_SOURCES = [
 export type DataSourceId = (typeof DATA_SOURCES)[number]["id"];
 
 export const COUNTS_SOURCES = [
-  { id: "cer_counter", label: "App CER Counter" },
+  { id: "cer_counter", label: "App para conteos en terreno" },
   { id: "planilla", label: "Planilla Excel" },
   { id: "cuaderno", label: "Cuaderno en terreno" },
   { id: "no_registra", label: "Aún no registramos conteos" },
@@ -87,6 +87,26 @@ export const REGIONS = [
 ] as const satisfies readonly Option<string>[];
 export type RegionId = (typeof REGIONS)[number]["id"];
 
+/** Comunas agrícolas frecuentes por región; se puede ingresar otra comuna en el formulario. */
+export const COMMUNES_BY_REGION: Record<RegionId, readonly string[]> = {
+  XV: ["Arica", "Camarones", "Putre", "General Lagos"],
+  I: ["Iquique", "Alto Hospicio", "Pozo Almonte", "Pica", "Huara", "Camiña", "Colchane"],
+  II: ["Antofagasta", "Calama", "San Pedro de Atacama", "Tocopilla", "Taltal", "Mejillones", "Sierra Gorda"],
+  III: ["Copiapó", "Tierra Amarilla", "Vallenar", "Huasco", "Freirina", "Alto del Carmen", "Caldera", "Chañaral", "Diego de Almagro"],
+  IV: ["La Serena", "Coquimbo", "Ovalle", "Monte Patria", "Illapel", "Salamanca", "Combarbalá", "Vicuña", "Los Vilos", "Andacollo", "Paihuano"],
+  V: ["Valparaíso", "Quillota", "San Felipe", "Los Andes", "La Ligua", "Petorca", "Hijuelas", "La Cruz", "Limache", "Casablanca", "San Esteban", "Putaendo", "Cabildo"],
+  RM: ["Santiago", "Melipilla", "Buin", "Paine", "Talagante", "Isla de Maipo", "El Monte", "Curacaví", "María Pinto", "Pirque", "San José de Maipo", "Colina", "Lampa", "Tiltil", "Peñaflor"],
+  VI: ["Rancagua", "Rengo", "San Fernando", "Machalí", "Requínoa", "San Vicente", "Santa Cruz", "Nancagua", "Chimbarongo", "Peumo", "Graneros", "Pichidegua", "Marchigüe"],
+  VII: ["Talca", "Curicó", "Molina", "Linares", "Parral", "Cauquenes", "San Clemente", "San Javier", "Constitución", "Teno", "Romeral", "Longaví", "Río Claro"],
+  XVI: ["Chillán", "Chillán Viejo", "San Carlos", "Bulnes", "Yungay", "Coihueco", "San Nicolás", "Quirihue", "El Carmen", "Pinto", "Ñiquén"],
+  VIII: ["Concepción", "Los Ángeles", "Mulchén", "Nacimiento", "Cabrero", "Yumbel", "Cañete", "Arauco", "Laja", "Santa Bárbara", "Tucapel", "Florida", "Negrete", "Lota", "Coronel"],
+  IX: ["Temuco", "Angol", "Victoria", "Lautaro", "Villarrica", "Pucón", "Collipulli", "Nueva Imperial", "Freire", "Gorbea", "Curacautín", "Carahue", "Renaico"],
+  XIV: ["Valdivia", "La Unión", "Río Bueno", "Paillaco", "Panguipulli", "Los Lagos", "Lanco", "Futrono", "Lago Ranco", "Mariquina"],
+  X: ["Puerto Montt", "Osorno", "Castro", "Ancud", "Quellón", "Calbuco", "Puerto Varas", "Frutillar", "Llanquihue", "Purranque", "Río Negro", "Chonchi"],
+  XI: ["Coyhaique", "Aysén", "Chile Chico", "Cochrane", "Cisnes", "Río Ibáñez", "Guaitecas", "Lago Verde"],
+  XII: ["Punta Arenas", "Puerto Natales", "Porvenir", "Cabo de Hornos", "Primavera", "San Gregorio", "Laguna Blanca", "Timaukel"],
+};
+
 /** Variedades de referencia por especie (para validar y sugerir correcciones). */
 export const VARIETIES_BY_SPECIES: Record<string, readonly string[]> = {
   cereza: [
@@ -103,7 +123,7 @@ export const ROOTSTOCKS = ["Colt", "Gisela 6", "Gisela 12", "MaxMa 14", "MaxMa 6
 
 export const IRRIGATION_TYPES = ["Goteo", "Microaspersión", "Aspersión", "Surco", "Secano"] as const;
 
-/** Rangos de referencia para validar la planilla (demo). */
+/** Rangos de referencia para validar la consistencia de la planilla. */
 export const VALIDATION_RANGES = {
   plantingYear: { min: 1980, max: new Date().getFullYear() },
   density: { min: 100, max: 5000, unit: "plantas/ha" },
@@ -179,7 +199,6 @@ export const TARGET_FIELDS = [
     why: "Ayuda a interpretar estrés hídrico y alertas climáticas.",
   },
 ] as const;
-
 export function labelOf<T extends readonly { id: string; label: string }[]>(
   catalog: T,
   id: string | null | undefined,
@@ -187,10 +206,3 @@ export function labelOf<T extends readonly { id: string; label: string }[]>(
   if (!id) return "—";
   return catalog.find((item) => item.id === id)?.label ?? id;
 }
-
-/** Archivos de ejemplo para la demo en clases (public/demo). */
-export const DEMO_FILES = {
-  geojson: "/demo/cuarteles-demo.geojson",
-  kml: "/demo/cuarteles-demo.kml",
-  csv: "/demo/planilla-cuarteles-demo.csv",
-} as const;

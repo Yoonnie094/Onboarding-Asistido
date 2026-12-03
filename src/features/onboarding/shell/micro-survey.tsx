@@ -110,11 +110,11 @@ export function MicroSurvey({
                     </button>
                   ))}
                 </div>
-                <span aria-hidden="true" className="hidden w-20 text-xs font-medium text-muted md:inline">
+                <span aria-hidden="true" className="hidden w-20 text-xs font-medium text-muted-foreground md:inline">
                   {shown ? STAR_LABELS[shown] : ""}
                 </span>
                 <button
-                  className="text-xs font-semibold text-muted underline-offset-4 hover:text-forest hover:underline"
+                  className="text-xs font-semibold text-muted-foreground underline-offset-4 hover:text-forest hover:underline"
                   onClick={() => setPhase("hidden")}
                   type="button"
                 >

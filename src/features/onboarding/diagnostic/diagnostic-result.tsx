@@ -83,7 +83,7 @@ export function MaturityGauge({ score, level }: { score: number; level: Maturity
         <span className="block font-serif text-5xl font-bold tabular-nums leading-none" style={{ color: meta.color }}>
           {safe}
         </span>
-        <span className="mt-1 block text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
+        <span className="mt-1 block text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
           de 100 puntos
         </span>
       </figcaption>
@@ -114,7 +114,7 @@ export function DiagnosticResultView({
           <MaturityGauge level={result.level} score={result.score} />
         </div>
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-muted">Tu nivel de madurez digital</p>
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-muted-foreground">Tu nivel de madurez digital</p>
           <p className="mt-1 flex flex-wrap items-center gap-2">
             <span
               className="rounded-full px-3 py-1 font-serif text-xl font-bold text-white"
@@ -150,7 +150,7 @@ export function DiagnosticResultView({
               return (
                 <li
                   className={`flex-1 rounded-md border px-2 py-1 text-center text-[11px] font-semibold ${
-                    active ? "text-white" : "border-border text-muted"
+                    active ? "text-white" : "border-border text-muted-foreground"
                   }`}
                   key={zone.level}
                   style={
@@ -205,7 +205,7 @@ export function DiagnosticResultView({
                       }}
                     />
                   </div>
-                  {answer ? <p className="mt-0.5 text-xs text-muted">Hoy: {answer.label}</p> : null}
+                  {answer ? <p className="mt-0.5 text-xs text-muted-foreground">Hoy: {answer.label}</p> : null}
                 </li>
               );
             })}
@@ -218,7 +218,7 @@ export function DiagnosticResultView({
           </h4>
           {advice.length > 0 ? (
             <>
-              <p className="text-xs text-muted">Lo que más valor te dará, según tus respuestas.</p>
+              <p className="text-xs text-muted-foreground">Lo que más valor te dará, según tus respuestas.</p>
               <ol className="mt-3 grid gap-2.5">
                 {advice.map((text, index) => (
                   <li className="flex gap-3 text-sm leading-6" key={text}>
@@ -239,9 +239,8 @@ export function DiagnosticResultView({
               por cuartel y comparar temporadas para anticiparte.
             </p>
           )}
-          <p className="mt-4 border-t border-forest/15 pt-3 text-xs leading-5 text-muted">
-            Con este resultado, el equipo de CER ajusta tu acompañamiento: capacitación, frecuencia de seguimiento y
-            qué módulos activar primero.
+          <p className="mt-4 border-t border-forest/15 pt-3 text-xs leading-5 text-muted-foreground">
+            Con este resultado, podemos ajustar la ayuda y las recomendaciones a las necesidades de tu campo.
           </p>
         </section>
       </div>

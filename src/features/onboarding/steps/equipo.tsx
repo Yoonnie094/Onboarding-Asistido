@@ -11,7 +11,7 @@ import { FinalSummary } from "@/features/onboarding/team/final-summary";
 import { InviteForm } from "@/features/onboarding/team/invite-form";
 import { InviteMessage } from "@/features/onboarding/team/invite-message";
 import { TeamList } from "@/features/onboarding/team/team-list";
-import { buildDemoTeam, ownerByCode, sortCodes } from "@/features/onboarding/team/team-utils";
+import { ownerByCode, sortCodes } from "@/features/onboarding/team/team-utils";
 
 export function EquipoStep({ sessionId, draft, update, goBack, finish, finishing, finishError }: StepProps) {
   const team = draft.team;
@@ -73,15 +73,6 @@ export function EquipoStep({ sessionId, draft, update, goBack, finish, finishing
     );
   }
 
-  function applyDemoTeam() {
-    const demo = buildDemoTeam(blocks.map((block) => block.code));
-    const others = team.filter((member) => !demo.some((d) => d.email === member.email));
-    const cleaned = others.map((member) => ({ ...member, blockCodes: [] }));
-    setTeam([...demo, ...cleaned]);
-    setSelectedIndex(0);
-    setSkippedTeam(false);
-  }
-
   function skipTeam() {
     setParkedTeam(team);
     setTeam([]);
@@ -116,7 +107,7 @@ export function EquipoStep({ sessionId, draft, update, goBack, finish, finishing
       {skippedTeam ? (
         <div className="rounded-2xl border border-border bg-card p-5">
           <h3 className="text-base font-semibold">Invitarás a tu equipo más tarde</h3>
-          <p className="mt-1 text-sm text-muted">
+          <p className="mt-1 text-sm text-muted-foreground">
             No hay problema: tu fundo se crea igual y podrás invitar a muestreadores y agrónomos desde el panel cuando
             quieras.
           </p>
@@ -130,22 +121,17 @@ export function EquipoStep({ sessionId, draft, update, goBack, finish, finishing
         </div>
       ) : (
         <>
-          <div className="flex flex-col gap-3 rounded-2xl border border-forest/20 bg-mist p-4 text-sm sm:flex-row sm:items-center sm:justify-between">
-            <p className="max-w-2xl">
-              <strong>¿Cómo funciona?</strong> Cuando cada persona se registre con el correo que ingreses aquí, entrará
-              directo a tu fundo y verá sus cuarteles asignados automáticamente. En esta demo no se envían correos
-              reales.
-            </p>
-            <Button className="shrink-0" onClick={applyDemoTeam} type="button" variant="secondary">
-              Usar equipo de ejemplo
-            </Button>
-          </div>
+          <p className="rounded-2xl border border-forest/20 bg-mist p-4 text-sm">
+            <strong>¿Cómo funciona?</strong> Cuando cada persona se registre con el correo que ingreses aquí, entrará
+            directo a tu campo y verá sus cuarteles asignados. GAMAC no envía invitaciones por correo automáticamente;
+            puedes compartir el mensaje de invitación por WhatsApp o email.
+          </p>
 
           <div className="grid gap-6 lg:grid-cols-2">
             <InviteForm onAdd={addInvite} team={team} />
             <div>
               <h3 className="mb-3 text-base font-semibold">
-                Tu equipo {team.length > 0 ? <span className="text-muted">({team.length})</span> : null}
+                Tu equipo {team.length > 0 ? <span className="text-muted-foreground">({team.length})</span> : null}
               </h3>
               <TeamList
                 onChange={changeInvite}
@@ -195,7 +181,7 @@ export function EquipoStep({ sessionId, draft, update, goBack, finish, finishing
           </Button>
           {!skippedTeam ? (
             <button
-              className="text-sm font-semibold text-muted underline-offset-4 hover:text-forest hover:underline disabled:opacity-50"
+              className="text-sm font-semibold text-muted-foreground underline-offset-4 hover:text-forest hover:underline disabled:opacity-50"
               disabled={finishing}
               onClick={skipTeam}
               type="button"
@@ -216,7 +202,7 @@ export function EquipoStep({ sessionId, draft, update, goBack, finish, finishing
             )}
           </Button>
           {!skippedTeam && samplersWithoutBlocks > 0 && blocks.length > 0 ? (
-            <p className="text-xs text-muted sm:text-right">
+            <p className="text-xs text-muted-foreground sm:text-right">
               {samplersWithoutBlocks} muestreador{samplersWithoutBlocks === 1 ? "" : "es"} sin cuarteles asignados.
             </p>
           ) : null}

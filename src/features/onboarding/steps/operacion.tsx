@@ -40,7 +40,7 @@ function toggle<T>(list: T[], value: T): T[] {
 function SkipQuestion({ onClick }: { onClick: () => void }) {
   return (
     <button
-      className="text-xs font-semibold text-muted underline-offset-4 hover:text-forest hover:underline"
+      className="text-xs font-semibold text-muted-foreground underline-offset-4 hover:text-forest hover:underline"
       onClick={onClick}
       type="button"
     >
@@ -186,7 +186,7 @@ export function OperacionStep({ draft, update, goNext, goBack, skip }: StepProps
               placeholder="Ej.: 45"
               value={hectaresText}
             />
-            <span className="text-sm font-semibold text-muted">ha</span>
+            <span className="text-sm font-semibold text-muted-foreground">ha</span>
           </div>
           <FieldError id="operacion-ha-error" message={hectaresTouched || hectaresText.length > 2 ? hectaresError : null} />
         </Question>
@@ -251,8 +251,8 @@ export function OperacionStep({ draft, update, goNext, goBack, skip }: StepProps
           }
           id="pregunta-goals"
           number={numberOf("goals")}
-          title="¿Qué quieres conseguir con CER Analytics?"
-          why="Elige hasta 3. Ordenamos tu panel y tus primeras recomendaciones según estos objetivos."
+          title="¿Qué te gustaría mejorar en tu campo?"
+          why="Elige hasta 3. Así priorizamos la información y las recomendaciones que te pueden servir."
         >
           <div className="grid gap-2.5 sm:grid-cols-2">
             {GOALS.map((goal) => {
@@ -272,13 +272,13 @@ export function OperacionStep({ draft, update, goNext, goBack, skip }: StepProps
             })}
           </div>
           {op.goals.length >= MAX_GOALS ? (
-            <p className="mt-2 text-xs text-muted">Llegaste al máximo de 3. Desmarca uno para elegir otro.</p>
+            <p className="mt-2 text-xs text-muted-foreground">Llegaste al máximo de 3. Desmarca uno para elegir otro.</p>
           ) : null}
         </Question>
       ) : null}
 
       {visibleCount < order.length ? (
-        <p className="text-center text-xs text-muted">
+        <p className="text-center text-xs text-muted-foreground">
           Quedan {order.length - visibleCount} pregunta(s) más; aparecerán a medida que respondas.
         </p>
       ) : null}

@@ -1,4 +1,4 @@
--- CER Analytics · Onboarding asistido (demo de clase).
+-- GAMAC · Onboarding asistido.
 -- Agrega: perfil extendido, contexto del fundo, cuarteles, importaciones, equipo/invitaciones,
 -- asignaciones de cuarteles, sesiones y eventos de onboarding, y RPCs para completar el flujo.
 -- Requiere 20261106000100_foundation.sql aplicada antes.

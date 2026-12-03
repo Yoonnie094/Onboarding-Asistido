@@ -1,4 +1,4 @@
--- CER Analytics foundation: identity profiles, farms and farm memberships.
+-- GAMAC foundation: identity profiles, farms and farm memberships.
 -- Membership roles are stored as labels only; this migration does not define role privileges.
 
 create table public.profiles (

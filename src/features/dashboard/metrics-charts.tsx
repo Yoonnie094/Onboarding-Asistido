@@ -19,7 +19,7 @@ export function HorizontalBars({
   emptyLabel?: string;
 }) {
   const top = max ?? Math.max(0, ...data.map((d) => d.value));
-  if (data.length === 0 || top <= 0) return <p className="text-sm text-muted">{emptyLabel}</p>;
+  if (data.length === 0 || top <= 0) return <p className="text-sm text-muted-foreground">{emptyLabel}</p>;
   return (
     <ul className="space-y-3">
       {data.map((d) => {
@@ -29,7 +29,7 @@ export function HorizontalBars({
           <li key={d.id}>
             <div className="mb-1 flex items-baseline justify-between gap-3 text-sm">
               <span className="font-semibold">{d.label}</span>
-              <span className="shrink-0 text-xs text-muted">{valueLabel ? valueLabel(d) : formatNumber(d.value)}</span>
+              <span className="shrink-0 text-xs text-muted-foreground">{valueLabel ? valueLabel(d) : formatNumber(d.value)}</span>
             </div>
             <div className="relative h-3 w-full overflow-hidden rounded-full bg-mist">
               <div className={`absolute inset-y-0 left-0 rounded-full ${color}`} style={{ width: `${pct}%` }} />
@@ -40,7 +40,7 @@ export function HorizontalBars({
                 />
               ) : null}
             </div>
-            {d.note ? <p className="mt-0.5 text-xs text-muted">{d.note}</p> : null}
+            {d.note ? <p className="mt-0.5 text-xs text-muted-foreground">{d.note}</p> : null}
           </li>
         );
       })}
@@ -88,7 +88,7 @@ export function DurationGauge({
           />
         ) : null}
       </div>
-      <div className="relative h-4 text-[10px] text-muted">
+      <div className="relative h-4 text-[10px] text-muted-foreground">
         {ticks.map((t) => (
           <span key={t} className="absolute -translate-x-1/2" style={{ left: pos(t) }}>
             {t === 0 ? "0" : `${Math.round(t / 60)} min`}

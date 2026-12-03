@@ -77,7 +77,7 @@ export function toNumber(value: unknown): number | null {
 
 /** Color de la barra de calidad según puntaje. */
 export function qualityTone(score: number | null): { bar: string; text: string; label: string } {
-  if (score === null) return { bar: "bg-border", text: "text-muted", label: "Sin planilla" };
+  if (score === null) return { bar: "bg-border", text: "text-muted-foreground", label: "Sin planilla" };
   if (score >= 85) return { bar: "bg-forest", text: "text-forest", label: "Buena" };
   if (score >= 60) return { bar: "bg-amber-500", text: "text-amber-700", label: "Mejorable" };
   return { bar: "bg-cherry", text: "text-cherry", label: "Baja" };

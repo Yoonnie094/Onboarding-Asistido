@@ -222,7 +222,7 @@ export function BlocksMap({ blocks, height = 380, highlightCodes, onSelect, sate
       <div ref={containerRef} className="absolute inset-0" aria-label="Mapa de cuarteles" role="region" />
 
       {ready ? (
-        <div className="absolute right-3 top-3 z-[1000] flex overflow-hidden rounded-lg border border-white/70 bg-white/90 text-xs font-semibold shadow-sm backdrop-blur">
+        <div className="absolute right-3 top-3 z-[1000] flex overflow-hidden rounded-lg border border-border bg-card/90 text-xs font-semibold shadow-sm backdrop-blur">
           <button
             className={`px-3 py-1.5 transition-colors ${useSatellite ? "bg-forest text-white" : "text-foreground hover:bg-mist"}`}
             onClick={() => setUseSatellite(true)}
@@ -241,7 +241,7 @@ export function BlocksMap({ blocks, height = 380, highlightCodes, onSelect, sate
       ) : null}
 
       {!ready && !loadError ? (
-        <div className="absolute inset-0 z-[1000] flex items-center justify-center bg-mist text-sm text-muted">
+        <div className="absolute inset-0 z-[1000] flex items-center justify-center bg-mist text-sm text-muted-foreground">
           <span className="inline-flex items-center gap-2">
             <span className="h-4 w-4 animate-spin rounded-full border-2 border-forest/30 border-t-forest" />
             Cargando mapa…
@@ -250,16 +250,16 @@ export function BlocksMap({ blocks, height = 380, highlightCodes, onSelect, sate
       ) : null}
 
       {loadError ? (
-        <div className="absolute inset-0 z-[1000] flex items-center justify-center bg-mist p-6 text-center text-sm text-muted">
+        <div className="absolute inset-0 z-[1000] flex items-center justify-center bg-mist p-6 text-center text-sm text-muted-foreground">
           No pudimos cargar el mapa. Revisa tu conexión y recarga la página.
         </div>
       ) : null}
 
       {ready && isEmpty ? (
         <div className="pointer-events-none absolute inset-0 z-[999] flex items-center justify-center bg-forest-dark/35 p-6">
-          <div className="max-w-xs rounded-2xl border border-white/60 bg-white/95 px-5 py-4 text-center shadow-lg">
+          <div className="max-w-xs rounded-2xl border border-border bg-card/95 px-5 py-4 text-center shadow-lg">
             <p className="font-serif text-lg text-forest">Aún no hay cuarteles en el mapa</p>
-            <p className="mt-1 text-sm text-muted">Sube un archivo KML o GeoJSON para ver aquí los polígonos de tu fundo.</p>
+            <p className="mt-1 text-sm text-muted-foreground">Sube un archivo KML o GeoJSON para ver aquí los polígonos de tu fundo.</p>
           </div>
         </div>
       ) : null}

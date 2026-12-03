@@ -57,7 +57,7 @@ export function DatosStep({ draft, update, goNext, goBack, skip }: StepProps) {
   if (!showMapping) {
     return (
       <div>
-        <p className="mb-5 max-w-2xl text-sm text-muted">
+        <p className="mb-5 max-w-2xl text-sm text-muted-foreground">
           Sube la planilla donde ya tienes la información de tus cuarteles: variedad, año de plantación, densidad,
           superficie… Nosotros reconocemos tus columnas, revisamos la calidad de los datos y te ayudamos a corregirlos.
         </p>

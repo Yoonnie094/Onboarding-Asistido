@@ -6,7 +6,7 @@ import type { OnboardingDraft } from "@/lib/onboarding/types";
 import { formatHa, ownerByCode, totalHectares } from "./team-utils";
 
 export function qualityTone(score: number | null): { label: string; className: string } {
-  if (score === null) return { label: "Sin planilla", className: "text-muted" };
+  if (score === null) return { label: "Sin planilla", className: "text-muted-foreground" };
   if (score >= 85) return { label: "Buena", className: "text-forest" };
   if (score >= 60) return { label: "Aceptable", className: "text-amber-700" };
   return { label: "Por mejorar", className: "text-cherry" };
@@ -59,13 +59,13 @@ export function FinalSummary({ draft, skippedTeam }: { draft: OnboardingDraft; s
       <h3 className="font-serif text-xl font-semibold" id="final-summary-title">
         Resumen antes de crear tu fundo
       </h3>
-      <p className="text-sm text-muted">Revisa que todo esté bien. Podrás editar cualquier dato desde el panel.</p>
+      <p className="text-sm text-muted-foreground">Revisa que todo esté bien. Podrás editar cualquier dato desde el panel.</p>
       <dl className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {items.map((item) => (
           <div className="rounded-xl bg-mist p-4" key={item.label}>
-            <dt className="text-xs font-semibold uppercase tracking-wide text-muted">{item.label}</dt>
+            <dt className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{item.label}</dt>
             <dd className={`mt-1 truncate text-2xl font-semibold ${item.valueClass ?? ""}`}>{item.value}</dd>
-            <dd className="text-xs text-muted">{item.detail}</dd>
+            <dd className="text-xs text-muted-foreground">{item.detail}</dd>
           </div>
         ))}
       </dl>

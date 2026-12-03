@@ -41,7 +41,7 @@ export function VarietyLegend({ items, totalHa }: { items: LegendItem[]; totalHa
                 />
                 <span className="truncate font-semibold">{item.label}</span>
               </span>
-              <span className="shrink-0 text-xs text-muted">
+              <span className="shrink-0 text-xs text-muted-foreground">
                 {item.count} · {formatHa(item.areaHa)}
               </span>
             </div>
@@ -118,7 +118,7 @@ export function BlocksTable({
       </div>
       <div className="overflow-x-auto">
         <table className="w-full min-w-[900px] text-left text-sm">
-          <thead className="border-y border-border bg-mist/60 text-xs uppercase tracking-wide text-muted">
+          <thead className="border-y border-border bg-mist/60 text-xs uppercase tracking-wide text-muted-foreground">
             <tr>
               {["Código", "Nombre", "Variedad", "Portainjerto", "Año", "Densidad", "Superficie", "Riego", "Origen", "Muestreador"].map(
                 (h) => (
@@ -139,7 +139,7 @@ export function BlocksTable({
                     {b.code}
                     {mine ? <span className="ml-2 text-xs font-bold text-cherry">Tuyo</span> : null}
                   </td>
-                  <td className="px-4 py-3 text-muted">{b.name ?? "—"}</td>
+                  <td className="px-4 py-3 text-muted-foreground">{b.name ?? "—"}</td>
                   <td className="whitespace-nowrap px-4 py-3">
                     <span className="inline-flex items-center gap-2">
                       <span
@@ -220,7 +220,7 @@ export function QualityCard({
 
       <div className="space-y-5">
         <div>
-          <p className="mb-2 text-xs font-bold uppercase tracking-wide text-muted">Planilla</p>
+          <p className="mb-2 text-xs font-bold uppercase tracking-wide text-muted-foreground">Planilla</p>
           {spreadsheet ? (
             <>
               <p className="mb-2 truncate text-sm font-semibold" title={spreadsheet.file_name ?? undefined}>
@@ -229,19 +229,19 @@ export function QualityCard({
               <QualityBar score={score} />
               <dl className="mt-3 grid grid-cols-3 gap-2 text-center">
                 <div className="rounded-lg bg-emerald-50 px-2 py-2">
-                  <dt className="text-[11px] text-muted">Válidas</dt>
+                  <dt className="text-[11px] text-muted-foreground">Válidas</dt>
                   <dd className="text-lg font-bold text-forest">{spreadsheet.valid_count}</dd>
                 </div>
                 <div className="rounded-lg bg-amber-50 px-2 py-2">
-                  <dt className="text-[11px] text-muted">Advertencias</dt>
+                  <dt className="text-[11px] text-muted-foreground">Advertencias</dt>
                   <dd className="text-lg font-bold text-amber-700">{spreadsheet.warning_count}</dd>
                 </div>
                 <div className="rounded-lg bg-rose-50 px-2 py-2">
-                  <dt className="text-[11px] text-muted">Errores</dt>
+                  <dt className="text-[11px] text-muted-foreground">Errores</dt>
                   <dd className="text-lg font-bold text-cherry">{spreadsheet.error_count}</dd>
                 </div>
               </dl>
-              <p className="mt-2 text-xs text-muted">
+              <p className="mt-2 text-xs text-muted-foreground">
                 {spreadsheet.row_count} filas revisadas · {formatDate(spreadsheet.created_at)}
               </p>
 
@@ -268,7 +268,7 @@ export function QualityCard({
                             {item.message}
                           </li>
                         ))}
-                        {g.items.length > 3 ? <li className="text-muted">y {g.items.length - 3} más…</li> : null}
+                        {g.items.length > 3 ? <li className="text-muted-foreground">y {g.items.length - 3} más…</li> : null}
                       </ul>
                     </li>
                   ))}
@@ -280,23 +280,23 @@ export function QualityCard({
               )}
             </>
           ) : (
-            <p className="text-sm text-muted">No se cargó planilla en el onboarding.</p>
+            <p className="text-sm text-muted-foreground">No se cargó planilla en el onboarding.</p>
           )}
         </div>
 
         <div className="border-t border-border pt-4">
-          <p className="mb-2 text-xs font-bold uppercase tracking-wide text-muted">Cartografía</p>
+          <p className="mb-2 text-xs font-bold uppercase tracking-wide text-muted-foreground">Cartografía</p>
           {cartography ? (
             <div className="flex items-center justify-between gap-3 text-sm">
               <span className="min-w-0 truncate font-semibold" title={cartography.file_name ?? undefined}>
                 {cartography.file_name ?? "Archivo de mapa"}
               </span>
-              <span className="shrink-0 text-muted">
+              <span className="shrink-0 text-muted-foreground">
                 {cartography.row_count} polígono{cartography.row_count === 1 ? "" : "s"}
               </span>
             </div>
           ) : (
-            <p className="text-sm text-muted">No se cargó cartografía.</p>
+            <p className="text-sm text-muted-foreground">No se cargó cartografía.</p>
           )}
         </div>
       </div>
@@ -324,7 +324,7 @@ function TeamList({ rows, currentUserId, pending }: { rows: TeamRow[]; currentUs
             <span
               aria-hidden="true"
               className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
-                pending ? "border border-dashed border-muted text-muted" : "bg-forest text-white"
+                pending ? "border border-dashed border-muted text-muted-foreground" : "bg-forest text-white"
               }`}
             >
               {initials(name)}
@@ -334,7 +334,7 @@ function TeamList({ rows, currentUserId, pending }: { rows: TeamRow[]; currentUs
                 <span className="truncate">{name}</span>
                 {isMe ? <span className="text-xs font-bold text-forest">(tú)</span> : null}
               </p>
-              <p className="truncate text-xs text-muted">
+              <p className="truncate text-xs text-muted-foreground">
                 {labelOf(MEMBERSHIP_ROLES, row.role)}
                 {row.full_name && row.email ? ` · ${row.email}` : ""}
                 {pending ? " · invitación pendiente" : ""}
@@ -371,26 +371,26 @@ export function TeamCard({
     <Card>
       <SectionHeading eyebrow="Personas" title="Equipo" />
       {error ? (
-        <p className="text-sm text-muted">No pudimos cargar el equipo en este momento.</p>
+        <p className="text-sm text-muted-foreground">No pudimos cargar el equipo en este momento.</p>
       ) : (
         <div className="space-y-5">
           <div>
-            <p className="mb-2 text-xs font-bold uppercase tracking-wide text-muted">Miembros activos · {members.length}</p>
-            {members.length ? <TeamList currentUserId={currentUserId} rows={members} /> : <p className="text-sm text-muted">Sin miembros.</p>}
+            <p className="mb-2 text-xs font-bold uppercase tracking-wide text-muted-foreground">Miembros activos · {members.length}</p>
+            {members.length ? <TeamList currentUserId={currentUserId} rows={members} /> : <p className="text-sm text-muted-foreground">Sin miembros.</p>}
           </div>
           <div>
-            <p className="mb-2 text-xs font-bold uppercase tracking-wide text-muted">
+            <p className="mb-2 text-xs font-bold uppercase tracking-wide text-muted-foreground">
               Invitaciones pendientes · {pending.length}
             </p>
             {pending.length ? (
               <>
                 <TeamList currentUserId={currentUserId} pending rows={pending} />
-                <p className="mt-2 text-xs leading-5 text-muted">
+                <p className="mt-2 text-xs leading-5 text-muted-foreground">
                   Cuando se registren con ese correo entrarán directo a sus cuarteles asignados.
                 </p>
               </>
             ) : (
-              <p className="text-sm text-muted">No hay invitaciones pendientes.</p>
+              <p className="text-sm text-muted-foreground">No hay invitaciones pendientes.</p>
             )}
           </div>
         </div>
@@ -411,14 +411,14 @@ function labels<T extends readonly { id: string; label: string }[]>(catalog: T, 
 function Row({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="grid gap-1 py-2.5 sm:grid-cols-[10rem_1fr] sm:gap-3">
-      <dt className="text-xs font-semibold uppercase tracking-wide text-muted">{label}</dt>
+      <dt className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{label}</dt>
       <dd className="text-sm">{children}</dd>
     </div>
   );
 }
 
 function ChipList({ items }: { items: string[] }) {
-  if (items.length === 0) return <span className="text-muted">Sin respuesta</span>;
+  if (items.length === 0) return <span className="text-muted-foreground">Sin respuesta</span>;
   return (
     <span className="flex flex-wrap gap-1.5">
       {items.map((item) => (
@@ -456,7 +456,7 @@ export function ContextCard({
         title="Perfil de contexto"
       />
       {!hasAnswers ? (
-        <p className="text-sm text-muted">
+        <p className="text-sm text-muted-foreground">
           Este fundo no tiene respuestas de contexto (el paso “Operación” se dejó para después).
         </p>
       ) : (
@@ -529,7 +529,7 @@ export function RecommendationsCard({ recommendations }: { recommendations: Reco
                   <Chip tone={PRIORITY_TONE[rec.priority]}>Prioridad {rec.priority}</Chip>
                 </div>
                 <p className="mt-1 text-sm leading-6 text-foreground/80">{rec.description}</p>
-                <p className="mt-1 text-xs text-muted">Por qué: {rec.reason}</p>
+                <p className="mt-1 text-xs text-muted-foreground">Por qué: {rec.reason}</p>
               </div>
             </li>
           ))}
@@ -549,7 +549,7 @@ export function NoBlocksState() {
         ▦
       </div>
       <h2 className="font-serif text-2xl font-bold">Este fundo aún no tiene cuarteles</h2>
-      <p className="mx-auto mt-3 max-w-lg text-sm leading-6 text-muted">
+      <p className="mx-auto mt-3 max-w-lg text-sm leading-6 text-muted-foreground">
         Carga el mapa (KML o GeoJSON) y la planilla de cuarteles para ver superficie, variedades, edad del huerto y tus
         primeros hallazgos. Puedes usar los archivos de ejemplo del asistente.
       </p>

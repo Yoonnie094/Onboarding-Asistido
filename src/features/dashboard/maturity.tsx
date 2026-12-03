@@ -80,13 +80,13 @@ export function MaturityGauge({ score, level, size = "lg" }: { score: number | n
       <text className="fill-foreground font-serif font-bold" fontSize="26" textAnchor="middle" x="62" y="58">
         {score === null ? "—" : Math.round(v)}
       </text>
-      <text className="fill-muted" fontSize="7" textAnchor="middle" x="62" y="70">
+      <text className="fill-muted-foreground" fontSize="7" textAnchor="middle" x="62" y="70">
         de 100
       </text>
-      <text className="fill-muted" fontSize="6" textAnchor="middle" x="12" y="73">
+      <text className="fill-muted-foreground" fontSize="6" textAnchor="middle" x="12" y="73">
         0
       </text>
-      <text className="fill-muted" fontSize="6" textAnchor="middle" x="112" y="73">
+      <text className="fill-muted-foreground" fontSize="6" textAnchor="middle" x="112" y="73">
         100
       </text>
     </svg>
@@ -118,7 +118,7 @@ function DimensionBars({ rows }: { rows: DimensionRow[] }) {
                   </span>
                 ) : null}
               </span>
-              <span className="shrink-0 text-xs font-semibold text-muted">
+              <span className="shrink-0 text-xs font-semibold text-muted-foreground">
                 {row.value === null ? "Sin respuesta" : `${Math.round(row.value)} / 100`}
               </span>
             </div>
@@ -137,7 +137,7 @@ function DimensionBars({ rows }: { rows: DimensionRow[] }) {
                 />
               ) : null}
             </div>
-            {row.note ? <p className="mt-0.5 text-xs text-muted">{row.note}</p> : null}
+            {row.note ? <p className="mt-0.5 text-xs text-muted-foreground">{row.note}</p> : null}
           </li>
         );
       })}
@@ -178,7 +178,7 @@ export function MaturityCard({ diagnostic }: { diagnostic: DiagnosticResult | nu
           >
             ◔
           </div>
-          <p className="max-w-2xl text-sm leading-6 text-muted">
+          <p className="max-w-2xl text-sm leading-6 text-muted-foreground">
             Este fundo todavía no tiene diagnóstico de madurez digital. Se responde en el último paso de la
             configuración (<strong className="text-foreground">Diagnóstico</strong>): son 6 preguntas rápidas sobre
             cómo registran, comparten y usan sus datos. Con eso calculamos un puntaje de 0 a 100 y las prioridades para
@@ -210,7 +210,7 @@ export function MaturityCard({ diagnostic }: { diagnostic: DiagnosticResult | nu
         <SectionHeading
           action={
             diagnostic.completedAt ? (
-              <span className="text-xs text-muted">Respondido el {formatDate(diagnostic.completedAt)}</span>
+              <span className="text-xs text-muted-foreground">Respondido el {formatDate(diagnostic.completedAt)}</span>
             ) : undefined
           }
           description="Resultado de la encuesta diagnóstica del onboarding. Nos dice desde dónde parte tu equipo para adaptar el acompañamiento."
@@ -224,7 +224,7 @@ export function MaturityCard({ diagnostic }: { diagnostic: DiagnosticResult | nu
           <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
             <MaturityGauge level={diagnostic.level} score={diagnostic.score} />
             <div className="mt-2">
-              <p className="text-xs font-semibold uppercase tracking-wide text-muted">Nivel</p>
+              <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Nivel</p>
               <p className="font-serif text-2xl font-bold" style={{ color: info.color }}>
                 {info.label}
               </p>
@@ -234,7 +234,7 @@ export function MaturityCard({ diagnostic }: { diagnostic: DiagnosticResult | nu
               {LEVEL_ORDER.map((l) => (
                 <span
                   className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${
-                    l === diagnostic.level ? "text-white" : "bg-mist text-muted"
+                    l === diagnostic.level ? "text-white" : "bg-mist text-muted-foreground"
                   }`}
                   key={l}
                   style={l === diagnostic.level ? { backgroundColor: MATURITY_LEVELS[l].color } : undefined}
@@ -247,13 +247,13 @@ export function MaturityCard({ diagnostic }: { diagnostic: DiagnosticResult | nu
 
           {/* Dimensiones */}
           <div>
-            <h3 className="mb-3 text-xs font-bold uppercase tracking-wide text-muted">Por dimensión</h3>
+            <h3 className="mb-3 text-xs font-bold uppercase tracking-wide text-muted-foreground">Por dimensión</h3>
             <DimensionBars rows={rows} />
           </div>
 
           {/* Prioridades */}
           <div className="rounded-xl bg-mist/60 p-4">
-            <h3 className="mb-3 text-xs font-bold uppercase tracking-wide text-muted">Prioridades</h3>
+            <h3 className="mb-3 text-xs font-bold uppercase tracking-wide text-muted-foreground">Prioridades</h3>
             {advice.length === 0 ? (
               <p className="text-sm leading-6 text-forest">
                 Ninguna dimensión quedó baja. Tu equipo está listo para alertas y modelos predictivos.
@@ -287,7 +287,7 @@ export function MaturityCard({ diagnostic }: { diagnostic: DiagnosticResult | nu
 
 export function MaturityBadge({ diagnostic }: { diagnostic: DiagnosticResult }) {
   return (
-    <span className="inline-flex items-center gap-1.5 text-xs text-muted" title={levelInfo(diagnostic.level).description}>
+    <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground" title={levelInfo(diagnostic.level).description}>
       Madurez digital: <LevelPill level={diagnostic.level} score={diagnostic.score} />
     </span>
   );
@@ -299,7 +299,7 @@ export function MaturityBadge({ diagnostic }: { diagnostic: DiagnosticResult }) 
 
 function Measures({ children }: { children: string }) {
   return (
-    <p className="mt-5 border-t border-border pt-3 text-xs leading-5 text-muted">
+    <p className="mt-5 border-t border-border pt-3 text-xs leading-5 text-muted-foreground">
       <span className="font-semibold text-foreground/70">Qué mide:</span> {children}
     </p>
   );
@@ -338,7 +338,7 @@ export function MaturityMetricsSection({
           title="Diagnóstico de madurez digital"
         />
         {count === 0 ? (
-          <p className="rounded-lg border border-dashed border-border px-4 py-6 text-center text-sm text-muted">
+          <p className="rounded-lg border border-dashed border-border px-4 py-6 text-center text-sm text-muted-foreground">
             Todavía nadie ha respondido la encuesta diagnóstica. Aparece en el último paso del asistente.
           </p>
         ) : (
@@ -346,11 +346,11 @@ export function MaturityMetricsSection({
             {/* Promedio */}
             <div className="flex flex-col items-center text-center">
               <MaturityGauge level={avgLevel} score={avgScore} />
-              <p className="mt-1 text-xs font-semibold uppercase tracking-wide text-muted">Puntaje promedio</p>
+              <p className="mt-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">Puntaje promedio</p>
               <p className="mt-1">
                 <LevelPill level={avgLevel} />
               </p>
-              <p className="mt-3 text-sm text-muted">
+              <p className="mt-3 text-sm text-muted-foreground">
                 <strong className="font-serif text-2xl text-foreground">{formatNumber(count)}</strong> diagnóstico
                 {count === 1 ? "" : "s"} respondido{count === 1 ? "" : "s"}
               </p>
@@ -358,7 +358,7 @@ export function MaturityMetricsSection({
 
             {/* Distribución por nivel */}
             <div>
-              <h3 className="mb-3 text-xs font-bold uppercase tracking-wide text-muted">Distribución por nivel</h3>
+              <h3 className="mb-3 text-xs font-bold uppercase tracking-wide text-muted-foreground">Distribución por nivel</h3>
               {levelTotal > 0 ? (
                 <div aria-hidden="true" className="mb-4 flex h-3 w-full overflow-hidden rounded-full bg-mist">
                   {LEVEL_ORDER.map((l) =>
@@ -386,7 +386,7 @@ export function MaturityMetricsSection({
                           />
                           {MATURITY_LEVELS[l].label}
                         </span>
-                        <span className="shrink-0 text-xs text-muted">
+                        <span className="shrink-0 text-xs text-muted-foreground">
                           {formatNumber(n)} · {formatPercent(pct)}
                         </span>
                       </div>
@@ -404,7 +404,7 @@ export function MaturityMetricsSection({
 
             {/* Por dimensión */}
             <div>
-              <h3 className="mb-3 text-xs font-bold uppercase tracking-wide text-muted">Promedio por dimensión</h3>
+              <h3 className="mb-3 text-xs font-bold uppercase tracking-wide text-muted-foreground">Promedio por dimensión</h3>
               <DimensionBars rows={dimRows} />
               {weakest ? (
                 <p className="mt-4 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm leading-6 text-amber-900">
@@ -442,7 +442,7 @@ export function MicroSurveysSection({
           title="Microencuestas en hitos clave"
         />
         {total === 0 ? (
-          <p className="rounded-lg border border-dashed border-border px-4 py-6 text-center text-sm text-muted">
+          <p className="rounded-lg border border-dashed border-border px-4 py-6 text-center text-sm text-muted-foreground">
             Aún no hay respuestas. Las microencuestas aparecen al configurar los cuarteles y al asignar al equipo.
           </p>
         ) : (
@@ -461,7 +461,7 @@ export function MicroSurveysSection({
                       {entry.avgRating !== null ? `${formatNumber(entry.avgRating, 1)} / 5` : "—"}
                     </span>
                   </div>
-                  <p className="mt-1 text-xs text-muted">
+                  <p className="mt-1 text-xs text-muted-foreground">
                     {formatNumber(entry.count)} respuesta{entry.count === 1 ? "" : "s"}
                     {low ? " · fricción detectada en este hito" : ""}
                   </p>

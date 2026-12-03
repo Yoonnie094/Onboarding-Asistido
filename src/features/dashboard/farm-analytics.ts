@@ -1,5 +1,5 @@
-// Cálculos de "primer valor" a partir de los cuarteles de un fundo.
-// Reglas simples y explicables: no son modelos agronómicos validados por CER.
+// Resúmenes y alertas descriptivas basados en los cuarteles y registros del campo.
+// No sustituyen un diagnóstico agronómico ni recomendaciones de un profesional.
 
 import type { Database } from "@/lib/database.types";
 import type { MapBlock } from "@/components/map/blocks-map";

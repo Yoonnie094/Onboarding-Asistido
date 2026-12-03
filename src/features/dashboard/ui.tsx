@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { qualityTone } from "@/features/dashboard/format";
 
 export function Card({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <section className={`rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6 ${className}`}>{children}</section>;
+  return <section className={`rounded-[1.4rem] border border-border bg-card/90 p-5 shadow-[0_8px_28px_rgb(26_54_35_/_0.06)] backdrop-blur sm:p-6 ${className}`}>{children}</section>;
 }
 
 export function SectionHeading({
@@ -25,7 +25,7 @@ export function SectionHeading({
         <h2 className="font-serif text-xl font-bold tracking-tight" id={id}>
           {title}
         </h2>
-        {description ? <p className="mt-1 max-w-3xl text-sm leading-6 text-muted">{description}</p> : null}
+        {description ? <p className="mt-1 max-w-3xl text-sm leading-6 text-muted-foreground">{description}</p> : null}
       </div>
       {action ? <div className="shrink-0">{action}</div> : null}
     </div>
@@ -49,9 +49,9 @@ export function KpiCard({
         accent ? "border-forest bg-forest text-white" : "border-border bg-card"
       }`}
     >
-      <p className={`text-xs font-semibold uppercase tracking-wide ${accent ? "text-white/80" : "text-muted"}`}>{label}</p>
+      <p className={`text-xs font-semibold uppercase tracking-wide ${accent ? "text-white/80" : "text-muted-foreground"}`}>{label}</p>
       <p className="mt-2 font-serif text-2xl font-bold tracking-tight sm:text-3xl">{value}</p>
-      {hint ? <p className={`mt-2 text-xs leading-5 ${accent ? "text-white/80" : "text-muted"}`}>{hint}</p> : null}
+      {hint ? <p className={`mt-2 text-xs leading-5 ${accent ? "text-white/80" : "text-muted-foreground"}`}>{hint}</p> : null}
     </div>
   );
 }
@@ -62,7 +62,7 @@ export function QualityBar({ score, compact = false }: { score: number | null; c
   return (
     <div>
       <div className="flex items-center justify-between text-xs">
-        <span className="font-semibold text-muted">Calidad de datos</span>
+        <span className="font-semibold text-muted-foreground">Calidad de datos</span>
         <span className={`font-bold ${tone.text}`}>
           {score === null ? tone.label : `${Math.round(pct)}% · ${tone.label}`}
         </span>
@@ -115,7 +115,7 @@ export function EmptyState({
         {icon}
       </div>
       <h2 className="font-serif text-2xl font-bold">{title}</h2>
-      <div className="mx-auto mt-3 max-w-lg text-sm leading-6 text-muted">{description}</div>
+      <div className="mx-auto mt-3 max-w-lg text-sm leading-6 text-muted-foreground">{description}</div>
       {action ? <div className="mt-6 flex justify-center">{action}</div> : null}
     </div>
   );
@@ -126,5 +126,5 @@ export const linkButtonClasses = {
   primary:
     "inline-flex min-h-11 items-center justify-center rounded-xl border border-forest bg-forest px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-forest-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest",
   secondary:
-    "inline-flex min-h-11 items-center justify-center rounded-xl border border-border bg-white px-5 py-2.5 text-sm font-semibold text-foreground shadow-sm transition-colors hover:bg-mist focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest",
+    "inline-flex min-h-11 items-center justify-center rounded-xl border border-border bg-card px-5 py-2.5 text-sm font-semibold text-foreground shadow-sm transition-colors hover:bg-mist focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest",
 } as const;

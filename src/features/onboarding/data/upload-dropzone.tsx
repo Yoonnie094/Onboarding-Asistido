@@ -1,10 +1,10 @@
 "use client";
 
 import { useRef, useState, type DragEvent } from "react";
-import { DEMO_FILES, TARGET_FIELDS } from "@/lib/onboarding/catalogs";
+import { TARGET_FIELDS } from "@/lib/onboarding/catalogs";
 import { parseSpreadsheetFile, SpreadsheetError, type ParsedSpreadsheet } from "@/lib/onboarding/spreadsheet";
 
-const DEMO_XLSX = "/demo/planilla-cuarteles-demo.xlsx";
+const TEMPLATE_CSV = "/plantilla-cuarteles.csv";
 
 export function UploadDropzone({
   onParsed,
@@ -30,23 +30,6 @@ export function UploadDropzone({
       onParsed(file.name, parsed);
     } catch (err) {
       setError(err instanceof SpreadsheetError ? err.message : "No pudimos leer el archivo. Intenta con otro formato (.xlsx o .csv).");
-    } finally {
-      setLoading(null);
-    }
-  }
-
-  async function loadDemo() {
-    setError(null);
-    setLoading("Cargando planilla de ejemplo…");
-    try {
-      const response = await fetch(DEMO_FILES.csv);
-      if (!response.ok) throw new Error(String(response.status));
-      const blob = await response.blob();
-      const file = new File([blob], "planilla-cuarteles-demo.csv", { type: "text/csv" });
-      const parsed = await parseSpreadsheetFile(file);
-      onParsed(file.name, parsed);
-    } catch {
-      setError("No pudimos cargar la planilla de ejemplo. Revisa tu conexión e inténtalo de nuevo.");
     } finally {
       setLoading(null);
     }
@@ -83,7 +66,7 @@ export function UploadDropzone({
         </div>
         <div>
           <p className="font-semibold text-foreground">Arrastra tu planilla aquí</p>
-          <p className="mt-1 text-sm text-muted">
+          <p className="mt-1 text-sm text-muted-foreground">
             Excel (.xlsx) o CSV · hasta 5 MB · no necesitas cambiar el nombre de tus columnas
           </p>
         </div>
@@ -95,18 +78,11 @@ export function UploadDropzone({
         ) : (
           <div className="flex flex-col gap-3 sm:flex-row">
             <button
-              className="inline-flex min-h-11 items-center justify-center rounded-xl border border-border bg-white px-5 text-sm font-semibold hover:bg-mist"
+              className="inline-flex min-h-11 items-center justify-center rounded-xl border border-border bg-card px-5 text-sm font-semibold hover:bg-mist"
               onClick={() => inputRef.current?.click()}
               type="button"
             >
               Elegir archivo
-            </button>
-            <button
-              className="inline-flex min-h-11 items-center justify-center rounded-xl border border-forest bg-forest px-5 text-sm font-semibold text-white hover:bg-forest-dark"
-              onClick={loadDemo}
-              type="button"
-            >
-              Usar planilla de ejemplo
             </button>
           </div>
         )}
@@ -137,14 +113,10 @@ export function UploadDropzone({
         >
           {showFields ? "Ocultar" : "¿Qué columnas necesita mi planilla?"}
         </button>
-        <span className="text-muted">
-          Descarga el ejemplo:{" "}
-          <a className="font-semibold text-forest hover:underline" download href={DEMO_FILES.csv}>
+        <span className="text-muted-foreground">
+          Descarga una plantilla vacía:{" "}
+          <a className="font-semibold text-forest hover:underline" download href={TEMPLATE_CSV}>
             CSV
-          </a>{" "}
-          ·{" "}
-          <a className="font-semibold text-forest hover:underline" download href={DEMO_XLSX}>
-            Excel
           </a>
         </span>
       </div>
@@ -158,17 +130,17 @@ export function UploadDropzone({
                 {field.required ? (
                   <span className="rounded-full bg-cherry/10 px-2 py-0.5 text-[11px] font-semibold text-cherry">obligatorio</span>
                 ) : (
-                  <span className="text-[11px] text-muted">opcional</span>
+                  <span className="text-[11px] text-muted-foreground">opcional</span>
                 )}
               </p>
-              <p className="text-xs text-muted">{field.why}</p>
+              <p className="text-xs text-muted-foreground">{field.why}</p>
             </div>
           ))}
         </div>
       ) : null}
 
       {onCancel ? (
-        <button className="text-sm font-semibold text-muted hover:text-forest" onClick={onCancel} type="button">
+        <button className="text-sm font-semibold text-muted-foreground hover:text-forest" onClick={onCancel} type="button">
           ← Volver a la planilla anterior
         </button>
       ) : null}

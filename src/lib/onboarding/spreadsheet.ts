@@ -80,7 +80,7 @@ function matrixToTable(matrix: Matrix, sheetName: string | null): ParsedSpreadsh
   }
   if (dataRows.length > SPREADSHEET_LIMITS.maxRows) {
     throw new SpreadsheetError(
-      `La planilla tiene ${dataRows.length.toLocaleString("es-CL")} filas. Para esta demo el máximo es ${SPREADSHEET_LIMITS.maxRows.toLocaleString("es-CL")}.`,
+      `La planilla tiene ${dataRows.length.toLocaleString("es-CL")} filas. El máximo actual es ${SPREADSHEET_LIMITS.maxRows.toLocaleString("es-CL")}.`,
     );
   }
 
@@ -169,7 +169,7 @@ export async function parseSpreadsheetFile(file: File): Promise<ParsedSpreadshee
   if (file.size === 0) throw new SpreadsheetError("El archivo está vacío.");
   if (file.size > SPREADSHEET_LIMITS.maxBytes) {
     throw new SpreadsheetError(
-      `El archivo pesa ${(file.size / 1024 / 1024).toFixed(1).replace(".", ",")} MB. Para esta demo el máximo es 5 MB.`,
+      `El archivo pesa ${(file.size / 1024 / 1024).toFixed(1).replace(".", ",")} MB. El máximo actual es 5 MB.`,
     );
   }
 

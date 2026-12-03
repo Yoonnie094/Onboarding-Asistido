@@ -1,27 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { REGIONS, SPECIES, labelOf, type RegionId } from "@/lib/onboarding/catalogs";
+import { COMMUNES_BY_REGION, REGIONS, SPECIES, labelOf, type RegionId } from "@/lib/onboarding/catalogs";
 import type { FarmAnswers, StepProps } from "@/lib/onboarding/types";
 import { StepFooter } from "@/features/onboarding/step-footer";
 import { Field, describedBy } from "@/features/onboarding/shell/form";
-
-/** Comunas frecuentes por región (solo sugerencias; el campo acepta cualquier texto). */
-const COMMUNES_BY_REGION: Partial<Record<RegionId, string[]>> = {
-  VI: [
-    "Rengo", "Requínoa", "San Fernando", "Rancagua", "Machalí", "Malloa", "Quinta de Tilcoco",
-    "Chimbarongo", "Santa Cruz", "Nancagua", "Peumo", "Graneros", "Olivar", "Codegua", "San Vicente",
-  ],
-  VII: ["Curicó", "Molina", "Romeral", "Teno", "Sagrada Familia", "Rauco", "Talca", "San Clemente", "Linares", "Longaví"],
-  RM: ["Paine", "Buin", "Melipilla", "Talagante", "Isla de Maipo", "Pirque", "Curacaví", "Calera de Tango"],
-  XVI: ["Chillán", "San Carlos", "Bulnes", "Coihueco", "San Nicolás"],
-  V: ["Los Andes", "San Felipe", "Quillota", "La Cruz", "Hijuelas", "Putaendo"],
-  VIII: ["Los Ángeles", "Mulchén", "Negrete", "Nacimiento"],
-  IX: ["Angol", "Renaico", "Collipulli", "Victoria"],
-  IV: ["Ovalle", "Monte Patria", "Vicuña", "La Serena"],
-};
-
-const DEMO_FARM: FarmAnswers = { name: "Fundo Santa Elena", region: "VI", commune: "Rengo" };
 
 function validateName(value: string): string | null {
   const v = value.trim();
@@ -33,7 +16,6 @@ function validateName(value: string): string | null {
 export function FundoStep({ draft, update, goNext, goBack }: StepProps) {
   const farm = draft.farm;
   const [touched, setTouched] = useState<Record<string, boolean>>({});
-  const [usedDemo, setUsedDemo] = useState(false);
 
   const setFarm = (patch: Partial<FarmAnswers>) => update({ farm: { ...farm, ...patch } });
   const touch = (field: string) => setTouched((t) => ({ ...t, [field]: true }));
@@ -58,33 +40,8 @@ export function FundoStep({ draft, update, goNext, goBack }: StepProps) {
     ? (SPECIES.find((s) => s.id === draft.operation.species[0])?.icon ?? "🌱")
     : "🌱";
 
-  function fillDemo() {
-    update({ farm: { ...DEMO_FARM } });
-    setTouched({ name: true, region: true });
-    setUsedDemo(true);
-  }
-
   return (
     <div>
-      <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-dashed border-forest/40 bg-mist/60 px-4 py-3">
-        <p className="text-sm text-forest-dark">
-          <span className="font-semibold">¿Estás en una demo?</span> Rellena con un fundo de ejemplo en Rengo.
-        </p>
-        <button
-          className="inline-flex min-h-9 items-center rounded-lg border border-forest bg-white px-3 text-xs font-semibold text-forest hover:bg-forest hover:text-white"
-          onClick={fillDemo}
-          type="button"
-        >
-          Usar datos de ejemplo
-        </button>
-      </div>
-
-      {usedDemo ? (
-        <p className="onb-reveal -mt-2 mb-4 text-xs font-semibold text-forest" role="status">
-          ✓ Listo: cargamos «Fundo Santa Elena» (Rengo, O&apos;Higgins). Puedes editarlo si quieres.
-        </p>
-      ) : null}
-
       <div className="grid gap-5 sm:grid-cols-2">
         <div className="sm:col-span-2">
           <Field
@@ -167,8 +124,8 @@ export function FundoStep({ draft, update, goNext, goBack }: StepProps) {
       ) : null}
 
       <div className="mt-7">
-        <p className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-muted">Así se verá en tu panel</p>
-        <article className="flex items-center gap-4 rounded-2xl border border-border bg-white p-4 shadow-sm">
+        <p className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-muted-foreground">Así se verá en tu panel</p>
+        <article className="flex items-center gap-4 rounded-2xl border border-border bg-card p-4 shadow-sm">
           <span
             aria-hidden="true"
             className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-mist text-2xl"
@@ -176,11 +133,11 @@ export function FundoStep({ draft, update, goNext, goBack }: StepProps) {
             {speciesIcon}
           </span>
           <div className="min-w-0">
-            <p className="text-xs font-semibold uppercase tracking-wide text-muted">Fundo</p>
+            <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Fundo</p>
             <p className="truncate font-serif text-lg font-bold">
-              {farm.name.trim() || <span className="text-muted/70">Nombre del fundo</span>}
+              {farm.name.trim() || <span className="text-muted-foreground/70">Nombre del fundo</span>}
             </p>
-            <p className="truncate text-xs text-muted">
+            <p className="truncate text-xs text-muted-foreground">
               {[farm.commune.trim() || null, farm.region ? labelOf(REGIONS, farm.region) : null]
                 .filter(Boolean)
                 .join(", ") || "Ubicación pendiente"}

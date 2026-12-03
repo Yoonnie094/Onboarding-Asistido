@@ -129,13 +129,13 @@ export function ListoStep({ sessionId, draft, farmId, elapsedSeconds, initialDia
               <h1 className="font-serif text-2xl font-semibold leading-tight" id="listo-title">
                 🎉 Tu fundo está listo
               </h1>
-              <p className="text-sm text-muted">
+              <p className="text-sm text-muted-foreground">
                 {draft.farm.name.trim() ? (
                   <strong className="text-foreground">{draft.farm.name.trim()}</strong>
                 ) : (
                   "Tu fundo"
                 )}{" "}
-                ya está en CER Analytics
+                ya está en GAMAC
                 {teamCount > 0 ? " y tu equipo verá sus cuarteles apenas se registre." : "."}
               </p>
             </div>
@@ -143,11 +143,11 @@ export function ListoStep({ sessionId, draft, farmId, elapsedSeconds, initialDia
           <dl className="grid grid-cols-2 gap-x-5 gap-y-2 sm:grid-cols-4 lg:shrink-0">
             {stats.map((stat) => (
               <div className="min-w-0" key={stat.label}>
-                <dt className="truncate text-[11px] font-semibold uppercase tracking-wide text-muted">{stat.label}</dt>
+                <dt className="truncate text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">{stat.label}</dt>
                 <dd className={`text-xl font-semibold tabular-nums leading-tight ${stat.valueClass ?? ""}`}>
                   {stat.value}
                 </dd>
-                <dd className={`truncate text-[11px] ${stat.highlight ? "font-semibold text-forest" : "text-muted"}`}>
+                <dd className={`truncate text-[11px] ${stat.highlight ? "font-semibold text-forest" : "text-muted-foreground"}`}>
                   {stat.detail}
                 </dd>
               </div>
@@ -175,13 +175,13 @@ export function ListoStep({ sessionId, draft, farmId, elapsedSeconds, initialDia
                 <span
                   aria-hidden
                   className={`flex size-6 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
-                    item.done ? "bg-forest text-white" : "border-2 border-border text-muted"
+                    item.done ? "bg-forest text-white" : "border-2 border-border text-muted-foreground"
                   }`}
                 >
                   {item.done ? "✓" : ""}
                 </span>
-                <span className={item.done ? "" : "text-muted"}>{item.label}</span>
-                {item.hint ? <span className="ml-auto text-xs text-muted">{item.hint}</span> : null}
+                <span className={item.done ? "" : "text-muted-foreground"}>{item.label}</span>
+                {item.hint ? <span className="ml-auto text-xs text-muted-foreground">{item.hint}</span> : null}
                 <span className="sr-only">{item.done ? "completado" : "pendiente"}</span>
               </li>
             ))}
@@ -192,7 +192,7 @@ export function ListoStep({ sessionId, draft, farmId, elapsedSeconds, initialDia
           <h3 className="text-base font-semibold" id="recs-title">
             Primer objetivo recomendado
           </h3>
-          <p className="text-sm text-muted">Según lo que nos contaste y los datos que cargaste.</p>
+          <p className="text-sm text-muted-foreground">Según lo que nos contaste y los datos que cargaste.</p>
           {recommendations.length === 0 ? (
             <p className="mt-4 rounded-xl bg-mist p-4 text-sm">
               Tu fundo quedó completo. Explora el panel para ver tus cuarteles en el mapa.
@@ -217,7 +217,7 @@ export function ListoStep({ sessionId, draft, farmId, elapsedSeconds, initialDia
                       </span>
                     </div>
                     <p className="mt-0.5 text-sm">{rec.description}</p>
-                    <p className="mt-1 text-xs text-muted">
+                    <p className="mt-1 text-xs text-muted-foreground">
                       <strong>Por qué:</strong> {rec.reason}
                     </p>
                   </div>
@@ -232,7 +232,7 @@ export function ListoStep({ sessionId, draft, farmId, elapsedSeconds, initialDia
 
       <div className="flex flex-col-reverse gap-3 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
         <Link
-          className="inline-flex min-h-12 items-center justify-center rounded-xl border border-border bg-white px-5 py-3 text-sm font-semibold shadow-sm hover:bg-mist"
+          className="inline-flex min-h-12 items-center justify-center rounded-xl border border-border bg-card px-5 py-3 text-sm font-semibold shadow-sm hover:bg-mist"
           href="/onboarding?nuevo=1"
         >
           Configurar otro fundo

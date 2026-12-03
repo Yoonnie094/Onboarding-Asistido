@@ -50,7 +50,7 @@ export function MappingReview({
           </div>
           <div>
             <p className="font-semibold">{sheet.fileName}</p>
-            <p className="text-xs text-muted">
+            <p className="text-xs text-muted-foreground">
               {sheet.rawRows.length.toLocaleString("es-CL")} filas · {sheet.headers.length} columnas
               {sheet.sheetName ? ` · hoja «${sheet.sheetName}»` : ""}
             </p>
@@ -63,7 +63,7 @@ export function MappingReview({
 
       <div>
         <h3 className="font-serif text-xl font-semibold text-foreground">Detectamos estas equivalencias. ¿Son correctas?</h3>
-        <p className="mt-1 text-sm text-muted">
+        <p className="mt-1 text-sm text-muted-foreground">
           ✨ Reconocimos <strong className="text-forest">{autoCount} de {sheet.headers.length}</strong> columnas automáticamente.
           Revisa y ajusta lo que necesites: tu archivo original no se modifica.
         </p>
@@ -88,10 +88,10 @@ export function MappingReview({
       )}
 
       <ul className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-card">
-        <li className="hidden grid-cols-[1.1fr_auto_1.3fr] gap-4 bg-background px-4 py-2 text-xs font-semibold uppercase tracking-wide text-muted md:grid">
+        <li className="hidden grid-cols-[1.1fr_auto_1.3fr] gap-4 bg-background px-4 py-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground md:grid">
           <span>Columna en tu planilla</span>
           <span />
-          <span>Campo en CER Analytics</span>
+          <span>Dato que guardaremos en GAMAC</span>
         </li>
         {sheet.headers.map((header) => {
           const target = mapping[header] ?? "ignore";
@@ -116,18 +116,18 @@ export function MappingReview({
                       </span>
                     ))
                   ) : (
-                    <span className="text-xs italic text-muted">columna vacía</span>
+                    <span className="text-xs italic text-muted-foreground">columna vacía</span>
                   )}
                 </div>
               </div>
-              <span className="hidden pt-2 text-muted md:block" aria-hidden>
+              <span className="hidden pt-2 text-muted-foreground md:block" aria-hidden>
                 →
               </span>
               <div className="space-y-1.5">
                 <div className="flex items-center gap-2">
                   <select
                     aria-label={`Campo destino para ${header}`}
-                    className={`form-input min-h-10! py-2! text-sm ${target === "ignore" ? "text-muted" : "font-semibold"}`}
+                    className={`form-input min-h-10! py-2! text-sm ${target === "ignore" ? "text-muted-foreground" : "font-semibold"}`}
                     onChange={(event) => setField(header, event.target.value as TargetField | "ignore")}
                     value={target}
                   >
@@ -151,26 +151,26 @@ export function MappingReview({
                       ✨ {conf?.level === "alta" ? "Auto" : "Sugerido"}
                     </span>
                   ) : target !== "ignore" ? (
-                    <span className="shrink-0 rounded-full border border-border px-2 py-0.5 text-[11px] font-semibold text-muted">
+                    <span className="shrink-0 rounded-full border border-border px-2 py-0.5 text-[11px] font-semibold text-muted-foreground">
                       Ajustado
                     </span>
                   ) : null}
                 </div>
                 {field ? (
-                  <p className="text-xs text-muted">
+                  <p className="text-xs text-muted-foreground">
                     <span className="font-semibold text-forest">¿Por qué lo pedimos?</span> {field.why}
                   </p>
                 ) : (
-                  <p className="text-xs text-muted">Esta columna no se importará.</p>
+                  <p className="text-xs text-muted-foreground">Esta columna no se importará.</p>
                 )}
-                {isAuto && conf ? <p className="text-[11px] text-muted/80">{conf.reason}</p> : null}
+                {isAuto && conf ? <p className="text-[11px] text-muted-foreground/80">{conf.reason}</p> : null}
               </div>
             </li>
           );
         })}
       </ul>
 
-      <p className="text-xs text-muted">
+      <p className="text-xs text-muted-foreground">
         {mappedCount} columnas se importarán · * campo obligatorio
       </p>
 
@@ -185,7 +185,7 @@ export function MappingReview({
                   return (
                     <th className={`whitespace-nowrap px-3 py-2 ${target === "ignore" ? "opacity-40" : ""}`} key={header}>
                       <span className="block font-semibold text-foreground">{header}</span>
-                      <span className={`block font-normal ${target === "ignore" ? "text-muted" : "text-forest"}`}>
+                      <span className={`block font-normal ${target === "ignore" ? "text-muted-foreground" : "text-forest"}`}>
                         {target === "ignore" ? "ignorada" : `→ ${fieldLabel(target)}`}
                       </span>
                     </th>
@@ -198,10 +198,10 @@ export function MappingReview({
                 <tr key={index}>
                   {previewHeaders.map((header) => (
                     <td
-                      className={`whitespace-nowrap px-3 py-2 ${mapping[header] === "ignore" ? "text-muted/50" : ""}`}
+                      className={`whitespace-nowrap px-3 py-2 ${mapping[header] === "ignore" ? "text-muted-foreground/50" : ""}`}
                       key={header}
                     >
-                      {row[header] || <span className="text-muted/60">—</span>}
+                      {row[header] || <span className="text-muted-foreground/60">—</span>}
                     </td>
                   ))}
                 </tr>

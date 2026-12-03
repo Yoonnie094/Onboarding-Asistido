@@ -20,7 +20,7 @@ export function TeamList({
 }) {
   if (team.length === 0) {
     return (
-      <div className="rounded-2xl border border-dashed border-border bg-card p-6 text-center text-sm text-muted">
+      <div className="rounded-2xl border border-dashed border-border bg-card p-6 text-center text-sm text-muted-foreground">
         Todavía no agregas a nadie. Agrega a tus muestreadores o usa el equipo de ejemplo.
       </div>
     );
@@ -54,11 +54,11 @@ export function TeamList({
                   onChange={(event) => onChange(index, { fullName: event.target.value })}
                   value={member.fullName}
                 />
-                <p className="truncate px-1 text-sm text-muted">{member.email}</p>
+                <p className="truncate px-1 text-sm text-muted-foreground">{member.email}</p>
               </div>
               <select
                 aria-label="Rol"
-                className="rounded-lg border border-border bg-white px-2 py-1.5 text-sm"
+                className="rounded-lg border border-border bg-card px-2 py-1.5 text-sm"
                 onChange={(event) => {
                   const role = event.target.value as MembershipRoleId;
                   onChange(index, { role, blockCodes: role === "muestreador" ? member.blockCodes : [] });
@@ -73,7 +73,7 @@ export function TeamList({
               </select>
               <button
                 aria-label={`Quitar a ${member.fullName || member.email}`}
-                className="rounded-lg px-2 py-1.5 text-sm text-muted hover:bg-mist hover:text-cherry"
+                className="rounded-lg px-2 py-1.5 text-sm text-muted-foreground hover:bg-mist hover:text-cherry"
                 onClick={() => onRemove(index)}
                 type="button"
               >
@@ -84,14 +84,14 @@ export function TeamList({
             <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3 text-sm">
               {isSampler ? (
                 <>
-                  <span className="text-muted">
+                  <span className="text-muted-foreground">
                     {member.blockCodes.length === 0
                       ? "Sin cuarteles asignados"
                       : `${member.blockCodes.length} cuartel${member.blockCodes.length === 1 ? "" : "es"} asignado${member.blockCodes.length === 1 ? "" : "s"}`}
                   </span>
                   <button
                     className={`rounded-lg px-3 py-1.5 text-sm font-semibold ${
-                      selected ? "bg-forest text-white" : "border border-border bg-white hover:bg-mist"
+                      selected ? "bg-forest text-white" : "border border-border bg-card hover:bg-mist"
                     }`}
                     onClick={() => onSelect(index)}
                     type="button"
@@ -100,7 +100,7 @@ export function TeamList({
                   </button>
                 </>
               ) : (
-                <span className="text-muted">Tendrá acceso a todos los cuarteles del fundo.</span>
+                <span className="text-muted-foreground">Tendrá acceso a todos los cuarteles del fundo.</span>
               )}
             </div>
           </li>
